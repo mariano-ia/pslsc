@@ -193,8 +193,15 @@ psl-card[data-parallel="holo"] .tc__front::after {
 .tc__table td { padding: 1cqw 1.4cqw; vertical-align: top; }
 .tc__table tr:nth-child(even) td { background: rgba(12,12,10,.06); }
 .tc__table tr.is-hl td { font-weight: 700; background: rgba(170,246,230,.5); }
+.tc__career-h { padding: 1cqw 1.4cqw; background: #0C0C0A; color: #fff; font: 800 1.9cqw/1.2 var(--font-label); letter-spacing: .12em; text-transform: uppercase; }
+.tc__career ul { margin: 0; padding: 0; list-style: none; }
+.tc__career li { display: grid; gap: .3cqw; padding: 1.1cqw 1.4cqw; font: 400 2.6cqw/1.25 var(--font-body); }
+.tc__career li:nth-child(even) { background: rgba(12,12,10,.06); }
+.tc__career li span { font: 800 1.8cqw/1.2 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: #5b5a55; }
+.tc__career li.is-hl { font-weight: 700; background: rgba(170,246,230,.5); }
+.tc__career li.is-hl span { color: #0C0C0A; }
 .tc__fact { margin-top: auto; padding: 2.4cqw 3cqw; border-radius: 1.4cqw; background: #0C0C0A; color: #F3F0EA; font: 400 2.9cqw/1.3 var(--font-body); }
-.tc__table th .tc__new, .tc__fact > span .tc__new { position: static; display: inline-block; width: auto; height: auto; margin-left: 1.2cqw; padding: .5cqw 1cqw; border: 0; font-size: 1.7cqw; vertical-align: .1em; }
+.tc__table th .tc__new, .tc__career-h .tc__new, .tc__fact > span .tc__new { position: static; display: inline-block; width: auto; height: auto; margin-left: 1.2cqw; padding: .5cqw 1cqw; border: 0; font-size: 1.7cqw; vertical-align: .1em; }
 .tc__fact > span { display: block; margin-bottom: .8cqw; font: 800 2cqw/1.2 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--tc-hl); }
 /* Dorso sin tabla (Collector, Founder): el escudo como marca de agua llena el medio */
 .tc__bk-mark { flex: 1; display: grid; place-items: center; min-height: 0; }
@@ -244,6 +251,9 @@ psl-card[data-parallel="holo"] .tc__front::after {
   .tc__table { font-size: 3.5cqw; line-height: 1.15; }
   .tc__table th { padding: .8cqw 1.2cqw; font-size: 2.8cqw; letter-spacing: .06em; }
   .tc__table td { padding: .7cqw 1.2cqw; }
+  .tc__career-h { padding: .8cqw 1.2cqw; font-size: 2.8cqw; letter-spacing: .06em; }
+  .tc__career li { padding: .7cqw 1.2cqw; font-size: 3.3cqw; line-height: 1.15; }
+  .tc__career li span { font-size: 2.6cqw; letter-spacing: .06em; }
   .tc__fact { padding: 2.4cqw 2.8cqw; font-size: 3.6cqw; line-height: 1.25; }
   .tc__fact > span { font-size: 2.9cqw; letter-spacing: .08em; }
   .tc__lkb i { height: 3cqw; }

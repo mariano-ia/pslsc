@@ -111,7 +111,7 @@ Matchday Hero `ink` + `target`.
 |---|---|---|
 | `name?` | texto | Nombre en la cabecera del dorso. Si falta, usa `last` |
 | `bio?` | `[[etiqueta, valor]]` | Datos en dos columnas. `valor: null` = "Locked" |
-| `table?` | `{ rows, isNew? }` o `{ locked: true, unlock }` | Tabla de carrera. `rows`: `[año, club, rol, destacado?]` (el cuarto en `true` resalta la fila). Bloqueada: barras y el texto de `unlock` (ej. `Unlocks Tuesday`) |
+| `table?` | `{ rows, isNew? }` o `{ locked: true, unlock }` | Carrera. Dos formatos según `rows`: **lista** `[{ label, text, hl? }]` (título "Career", una etapa por fila, sin años; `hl: true` resalta) o **tabla** `[año, club, rol, destacado?]` (columnas Year / Club / Role). Bloqueada: barras y el texto de `unlock` (ej. `Unlocks Tuesday`) |
 | `fact?` | `{ text, isNew? }` o `{ locked: true, unlock }` | "Did you know?" |
 
 Si no hay `table`, el medio del dorso lleva el escudo del club como marca de agua (Collector y Founder).

@@ -191,8 +191,11 @@ function backHTML(d) {
   if (b.table) {
     const flash = d.flash === 'career' ? ' tc-flash' : '';
     const isNew = !b.table.locked && (b.table.isNew || d.flash === 'career');
+    const asList = !b.table.locked && b.table.rows.length && !Array.isArray(b.table.rows[0]);   // filas { label, text, hl? }: lista sin años
     table = b.table.locked
       ? `<div class="${flash}">${lockedBars(4, b.table.unlock)}</div>`
+      : asList
+      ? `<div class="tc__career${flash}"><div class="tc__career-h">Career${isNew ? NEW_TAG : ''}</div><ul>${b.table.rows.map((r) => `<li${r.hl ? ' class="is-hl"' : ''}><span>${esc(r.label)}</span>${esc(r.text)}</li>`).join('')}</ul></div>`
       : `<table class="tc__table${flash}"><thead><tr><th>Year${isNew ? NEW_TAG : ''}</th><th>Club</th><th>Role</th></tr></thead><tbody>${b.table.rows.map((r) => `<tr class="${r[3] ? 'is-hl' : ''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
   }
   let fact = '';
