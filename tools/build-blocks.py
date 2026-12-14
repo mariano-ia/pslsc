@@ -39,7 +39,8 @@ BLOCKS = [
     ("home", "01b-hero-coleccion"),   # campaña Charter Collection: se pega EN LUGAR de 01-hero
     ("home", "01c-coleccion"),        # con hero 01d o al terminar la campaña: va DEBAJO de 02-stats (presentación del Head Coach)
     ("home", "01d-hero-groundbreaking"),  # primera palada (hasta el 12/12): se pega EN LUGAR de 01-hero / 01b
-    ("home", "01e-banner-groundbreaking"),  # primera palada, alternativa a 01d: va DEBAJO de 02-stats
+    ("home", "01e-banner-groundbreaking"),  # después de la palada (desde el 14/12): en pasado, contador para arriba, DEBAJO de 02-stats
+    ("home", "01f-hero-coach"),       # desde el 14/12: Juani de portada (solo presentación), EN LUGAR de 01-hero / 01d
     ("home", "02-stats"), ("home", "03-project"), ("home", "04-proof"),
     ("home", "04b-fixtures"), ("home", "05-jersey"), ("home", "06-founders"),
     ("home", "07b-school"),   # 07-academy ya no va en la Home (lo reemplaza 07b)

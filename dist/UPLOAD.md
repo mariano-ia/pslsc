@@ -43,7 +43,7 @@ en los bloques ya pegados en WordPress). Son únicos y greppables:
 | `__URL_SUMATE__` | `/become-a-founder/` | Permalink de la página de Founders |
 | `__URL_PARTNERS__` | `/partners/` | Permalink de Partners |
 | `__URL_SCHOOL__` | `https://…` (**a definir**) | Sitio de la Soccer School: botón "Register now" de `home/07b-school` y link del footer |
-| `__URL_GROUNDBREAKING__` | `https://groundbreaking-eight.vercel.app/` (hoy; **dominio final a definir**) | Micrositio de la primera palada: `home/01d-hero-groundbreaking` (también con el ancla `#postcards`), `home/01e-banner-groundbreaking` y el link "Explore the build" de `home/03-project` y `partners/p02-opportunity`. **Con barra final.** |
+| `__URL_GROUNDBREAKING__` | `https://stadium.portstluciesc.com/` | Micrositio del estadio: `home/01d-hero-groundbreaking` (también con el ancla `#postcards`), `home/01e-banner-groundbreaking` y el link "Explore the build" de `home/03-project` y `partners/p02-opportunity`. **Con barra final.** |
 
 `__PSL_ASSET_BASE__` aparece en cada bloque (fuentes + imágenes); los `__URL_*__` solo en los bloques
 que enlazan a otras páginas (nav-CTAs, footer). Ningún bloque queda sin al menos el asset base.
@@ -119,8 +119,24 @@ Dos combinaciones:
 Para pasar de una a otra se cambian los dos bloques de lugar, nada más (no hay que tocar código). Nunca dos heroes ni
 dos banners juntos. `01e` lleva el video de la intro del micrositio (corre una vez y queda la foto aérea).
 Todo usa `assets/groundbreaking/` (incluye los videos de la intro: `banner-intro-720.mp4`, 3 MB, para el banner y el hero en mobile, e `intro-1080.mp4`, 5,7 MB, para el hero desde 1100 px) y `__URL_GROUNDBREAKING__`.
-Después del 12/12 se sacan `01d`/`01e` y Juani vuelve a su esquema de siempre.
 Para recompilar solo esos: `python3 tools/build-blocks.py 01d-hero-groundbreaking 01e-banner-groundbreaking`.
+
+**Después de la primera palada (desde el lunes 14/12/2026): Juani de portada y el Groundbreaking en pasado.**
+
+| Hero (en lugar de `01-hero` / `01d`) | Banner (debajo de `02-stats`) |
+|---|---|
+| `01f-hero-coach` | `01e-banner-groundbreaking` (versión nueva) |
+
+- Sacar `01d-hero-groundbreaking` y, si está, `01c-coleccion` (sería la misma presentación de Juani dos veces).
+- `01f-hero-coach` es solo presentación: foto, título, nombre, una línea y los botones "Meet the coach" (`__URL_COACH__`,
+  hoy `/head-coach/`) y "Meet the staff" (`__URL_TEAM__`, hoy `/soccer-staff/`). Sin juego, sin carta y sin
+  `__COLECCION_API__`. Imagen nueva: `assets/cards/cc-001-presentation.webp` (subirla con el resto de `assets/`).
+- `01e-banner-groundbreaking` cambió: "We broke ground." y el contador pasa a contar **desde** la palada (12/12, 12 PM
+  ET) en días, horas y minutos ("Building since the first shovel"). Botones: "See the first day" (la nota del 13/12,
+  link relativo `/news/2026/12/13/history-starts-here-port-st-lucie-sc-breaks-ground-on-future-stadium/`; si cambia
+  el permalink, ajustarlo en el bloque) y "Visit the stadium site" (`__URL_GROUNDBREAKING__`). El fondo sigue siendo
+  la intro del micrositio hasta que lleguen las fotos de la ceremonia.
+- Recompilar: `python3 tools/build-blocks.py 01e-banner-groundbreaking 01f-hero-coach`.
 
 **`04-proof` ya no va en Home** (el estadio ahora lo cuenta Groundbreaking): si está pegado, sacarlo.
 

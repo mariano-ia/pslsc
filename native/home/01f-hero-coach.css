@@ -1,0 +1,166 @@
+/* Bloque 01f · Hero Head Coach (presentación). La misma noche del set de la carta que 01b/01c (resplandor verde,
+   franjas aqua y halftone), pero la persona sola: sin carta y sin juego. */
+
+.hch {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+/* Fondo: concentrado detrás de la foto */
+.hch__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 75% at 74% 52%, rgba(170,246,230,.2), transparent 72%),
+    radial-gradient(90% 90% at 74% 52%, #123A34 0%, transparent 70%);
+}
+.hch__bg::before,
+.hch__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(60% 85% at 74% 52%, #000 15%, transparent 75%);
+  mask-image: radial-gradient(60% 85% at 74% 52%, #000 15%, transparent 75%);
+}
+.hch__bg::before { background: repeating-linear-gradient(122deg, rgba(170,246,230,.07) 0 34px, transparent 34px 110px); }
+.hch__bg::after { background: radial-gradient(circle, rgba(170,246,230,.3) 1.5px, transparent 2px) 0 0 / 16px 16px; opacity: .5; }
+
+/* Desktop: el texto a la izquierda, centrado en alto; la foto a la derecha, a sangre abajo. */
+.hch__grid {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex: 1 0 auto;
+  padding-top: clamp(104px, 13vh, 150px);
+  padding-bottom: clamp(48px, 8vh, 88px);
+}
+.hch__copy { position: relative; z-index: 1; max-width: 620px; }
+
+.hch__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  margin: 0;
+  padding: 9px 2px 8px;
+  border-block: 3px double var(--color-aqua);
+  font: 800 clamp(14px, 1.2vw, 18px)/1.2 var(--font-label);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+}
+.hch__kicker::before,
+.hch__kicker::after { content: "★"; font-size: .9em; letter-spacing: 0; color: var(--color-white); }
+.hch__title {
+  margin: 20px 0 0;
+  font: 800 clamp(40px, 4.8vw, 72px)/.98 var(--font-hero);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.hch__name {
+  margin: 16px 0 0;
+  font: 900 clamp(30px, 3.2vw, 48px)/.95 var(--font-display);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+}
+.hch__lead {
+  margin: 16px 0 0;
+  max-width: 50ch;
+  font: 400 var(--fs-body-lg)/1.5 var(--font-body);
+  color: var(--color-text-muted);
+}
+.hch__ctas { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 26px; }
+
+.hch__photo {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0;
+  height: 96%;
+  width: auto;
+  max-width: 54%;
+  object-fit: contain;
+  object-position: right bottom;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 10%);
+  mask-composite: intersect;
+}
+
+.hch__divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg,
+    var(--color-aqua), var(--color-red-marine), var(--color-aqua),
+    var(--color-red-marine), var(--color-aqua));
+  background-size: 200% 100%;
+  animation: psl-grad-flow 5s linear infinite;
+}
+
+/* Entrada al cargar: misma cascada que 01-hero */
+.psl-motion .hch__kicker,
+.psl-motion .hch__title,
+.psl-motion .hch__name,
+.psl-motion .hch__lead,
+.psl-motion .hch__ctas,
+.psl-motion .hch__photo {
+  opacity: 0;
+  animation: psl-hero-in var(--dur-reveal) var(--ease-out-soft) both;
+}
+.psl-motion .hch__title { animation-delay: 90ms; }
+.psl-motion .hch__name  { animation-delay: 160ms; }
+.psl-motion .hch__photo { animation-delay: 180ms; }
+.psl-motion .hch__lead  { animation-delay: 240ms; }
+.psl-motion .hch__ctas  { animation-delay: 320ms; }
+
+/* Tablet / laptop chica: texto y foto se reparten mitad y mitad para no pisarse */
+@media (min-width: 861px) and (max-width: 1200px) {
+  .hch__copy { max-width: 50%; }
+  .hch__photo { max-width: 48%; height: 88%; }
+}
+
+/* Mobile: título y nombre, la foto (a la cintura, para que el hero no se alargue) y debajo la línea y los botones */
+@media (max-width: 860px) {
+  .hch { min-height: 0; }
+  .hch__bg { background:
+    radial-gradient(90% 30% at 50% 50%, rgba(170,246,230,.2), transparent 72%),
+    radial-gradient(120% 45% at 50% 50%, #123A34 0%, transparent 70%); }
+  .hch__bg::before,
+  .hch__bg::after {
+    -webkit-mask-image: radial-gradient(90% 30% at 50% 50%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(90% 30% at 50% 50%, #000 15%, transparent 75%);
+  }
+  .hch__grid { flex-direction: column; align-items: stretch; padding-top: 40px; padding-bottom: 44px; }   /* la nav es sticky: el hero ya arranca debajo */
+  .hch__copy { display: contents; }
+  .hch__kicker { order: 1; align-self: flex-start; font-size: 12px; letter-spacing: .18em; }
+  .hch__title { order: 2; margin-top: 12px; font-size: clamp(36px, 10.6vw, 56px); }
+  .hch__name { order: 3; margin-top: 10px; font-size: clamp(26px, 8vw, 36px); }
+  .hch__photo {
+    order: 4;
+    position: relative;
+    right: auto;
+    align-self: center;
+    width: min(84vw, 360px);
+    height: min(36vh, 300px);
+    max-width: 100%;
+    margin-top: 14px;
+    object-fit: cover;
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 22%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 22%);
+  }
+  .hch__lead { order: 5; margin-top: 16px; font-size: 16px; }
+  .hch__ctas { order: 6; margin-top: 22px; }
+  .hch__ctas .psl-btn { flex: 1 1 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hch__divider { animation: none; }
+}

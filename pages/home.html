@@ -21,7 +21,8 @@
   <link rel="stylesheet" href="../native/home/01b-hero-coleccion.css?v=4" />
   <link rel="stylesheet" href="../native/home/01c-coleccion.css?v=2" />
   <link rel="stylesheet" href="../native/home/01d-hero-groundbreaking.css?v=4" />
-  <link rel="stylesheet" href="../native/home/01e-banner-groundbreaking.css?v=3" />
+  <link rel="stylesheet" href="../native/home/01e-banner-groundbreaking.css?v=4" />
+  <link rel="stylesheet" href="../native/home/01f-hero-coach.css?v=1" />
   <link rel="stylesheet" href="../native/home/02-stats.css?v=67" />
   <link rel="stylesheet" href="../native/home/03-project.css?v=67" />
   <link rel="stylesheet" href="../native/home/04b-fixtures.css?v=67" />
@@ -87,9 +88,12 @@
     const params = new URLSearchParams(location.search);
     // Primera palada (solo preview). Juani (Charter Collection) y Groundbreaking se cruzan: uno va de hero y el otro
     // de banner. Orden: hero, números (02-stats) y el banner tercero.
-    //   ?gb=banner  hero de Juani (01b, por defecto en sábado: la foto del coach) + banner 01e-banner-groundbreaking.
-    //   ?hero=gb    hero 01d-hero-groundbreaking + banner de Juani (01c-coleccion, la presentación del coach).
-    //   Sin parámetros: antes de la campaña (hasta el jueves 26/11) — hero 01d-hero-groundbreaking solo, sin la Charter Collection.
+    //   Sin parámetros: después de la primera palada (desde el 14/12) — hero de Juani en modo presentación
+    //               (01f-hero-coach) + banner 01e-banner-groundbreaking en pasado, con el contador para arriba.
+    //   ?gb=banner  hero de Juani de la campaña (01b, por defecto en sábado: la foto del coach y su carta) + banner 01e.
+    //   ?hero=gb    hero 01d-hero-groundbreaking + banner de Juani (01c-coleccion, la presentación del coach): lo que
+    //               estuvo publicado hasta el 12/12.
+    //   ?gb=pre     antes de la campaña (hasta el jueves 26/11) — hero 01d-hero-groundbreaking solo, sin la Charter Collection.
     //   ?cc=mon|…|sat muestra el juego (01b), como antes.
     // ?step=… (solo preview): cada paso del Coach Reveal Challenge en un link propio. Fija el día y deja el progreso
     // del juego como quedaría en ese punto, así cada link se ve igual sin importar lo que se jugó antes.
@@ -111,10 +115,12 @@
     };
     const STEP = STEPS[params.get('step')];
     if (STEP) { try { localStorage.setItem('pslsc-charter-001', JSON.stringify(STEP.S)); } catch (err) { /* sin storage */ } }
-    const pre = !STEP && !params.has('cc') && !params.has('hero') && !params.has('gb');
+    const after = !STEP && !params.has('cc') && !params.has('hero') && !params.has('gb');
+    const pre = !STEP && params.get('gb') === 'pre';
     const gbHero = pre || params.get('hero') === 'gb';
-    const gbBanner = !gbHero && params.get('gb') === 'banner';
-    const URL_GROUNDBREAKING = 'https://groundbreaking-eight.vercel.app/';   // micrositio (hoy en Vercel; en WP, __URL_GROUNDBREAKING__)
+    const gbBanner = after || (!gbHero && params.get('gb') === 'banner');
+    const URL_GB_STORY = 'https://www.portstluciesc.com/news/2026/12/13/history-starts-here-port-st-lucie-sc-breaks-ground-on-future-stadium/';   // en WP el link ya es relativo
+    const URL_GROUNDBREAKING = 'https://stadium.portstluciesc.com/';   // micrositio (dominio final; en WP, __URL_GROUNDBREAKING__)
     const cc = STEP?.cc || params.get('cc') || (gbHero || gbBanner ? 'sat' : 'mon');
     const ended = cc === 'end';
     const stateDay = ended ? 'sat' : cc;
@@ -125,7 +131,8 @@
     blocks.splice(blocks.indexOf('02-stats') + 1, 0, ...below);
     if (params.has('reset')) { try { localStorage.removeItem('pslsc-charter-001'); } catch (err) { /* sin storage */ } }
     await Promise.all(blocks.map(async (name) => {
-      const file = name === '01-hero' && gbHero ? '01d-hero-groundbreaking'
+      const file = name === '01-hero' && after ? '01f-hero-coach'
+        : name === '01-hero' && gbHero ? '01d-hero-groundbreaking'
         : name === '01-hero' && cc !== 'off' && !ended ? '01b-hero-coleccion' : name;
       const html = await fetch(`../native/home/${file}.html${bust}`).then((r) => r.text());
       await fontsReady;   // el bloque se baja en paralelo con las fuentes y se inserta cuando están
@@ -134,16 +141,18 @@
         .replaceAll('__URL_COACH__', `team-head-coach.html?cc=${stateDay}`)
         .replaceAll('__URL_COLLECTION__', `collection.html?cc=${stateDay}`)
         .replaceAll('__URL_TEAM__', `soccer-staff.html?cc=${stateDay}`)
-        .replaceAll('__URL_GROUNDBREAKING__', URL_GROUNDBREAKING);
+        .replaceAll('__URL_GROUNDBREAKING__', URL_GROUNDBREAKING)
+        .replaceAll('href="/news/2026/12/13/history-starts-here-port-st-lucie-sc-breaks-ground-on-future-stadium/"', `href="${URL_GB_STORY}"`);
     }));
     // Init de los scripts nativos que dependen del DOM ya inyectado + sistema de motion.
     // (El sitio es English-only: no hay init de idioma.)
-    const [{ initNewsletter }, { initHeroMorph, initHeroVideo }, { initHeroColeccion }, { initColeccionEntry }, { initGbCountdown, initGbVideo }, { initProjectTimeline }, { initMotion }] = await Promise.all([
+    const [{ initNewsletter }, { initHeroMorph, initHeroVideo }, { initHeroColeccion }, { initColeccionEntry }, { initGbCountdown, initGbVideo }, { initGbSince }, { initProjectTimeline }, { initMotion }] = await Promise.all([
       import('../native/home/09-cierre-footer.js?v=67'),
       import('../native/home/01-hero.js?v=67'),
       import('../native/home/01b-hero-coleccion.js?v=7'),
       import('../native/home/01c-coleccion.js?v=2'),
       import('../native/home/01d-hero-groundbreaking.js?v=3'),
+      import('../native/home/01e-banner-groundbreaking.js?v=2'),
       import('../native/home/03-project.js?v=67'),
       import('../native/_patterns/motion.js?v=68'),
     ]);
@@ -153,6 +162,7 @@
     initHeroColeccion();
     initColeccionEntry();
     initGbCountdown();
+    initGbSince();   // contador para arriba del banner 01e (desde la primera palada)
     initGbVideo();   // intro de fondo del hero 01d o del banner 01e (la que esté)
     initProjectTimeline();
     initMotion();   // activa reveal, parallax, nav reactiva, grano, cursor — tras inyectar los bloques

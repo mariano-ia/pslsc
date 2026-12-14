@@ -1,0 +1,31 @@
+<!--
+  Bloque 01f · Hero Head Coach (presentación) — Home. 🟩 Nativo.
+  Juani como portada de la Home después del Groundbreaking (desde el 14/12): se pega EN LUGAR de 01-hero / 01d.
+  Es solo presentación: sin juego, sin carta, sin bases del challenge y sin animación de reveal (eso fue 01b).
+  Con este hero, el banner de Groundbreaking (01e, ya en pasado) va debajo de 02-stats y 01c-coleccion NO se pega
+  (sería la misma presentación dos veces).
+  Estático: el coach ya es público, así que nombre, foto y texto van acá. No lee __COLECCION_API__ ni lleva JS.
+  Reemplazos: __URL_COACH__ (ficha del DT, hoy /head-coach/) y __URL_TEAM__ (Soccer Staff, hoy /soccer-staff/).
+  Foto: /assets/cards/cc-001-presentation.webp (recorte sin fondo, 994×1323).
+-->
+<section class="hch surface-ink" id="hero" aria-labelledby="hch-title">
+  <div class="hch__bg" aria-hidden="true"></div>
+
+  <div class="psl-container hch__grid">
+    <div class="hch__copy">
+      <p class="hch__kicker">First in club history</p>
+      <h1 class="hch__title" id="hch-title">Meet the first Head Coach in club history.</h1>
+      <p class="hch__name">Juan Ignacio Brown</p>
+      <p class="hch__lead">Juan Ignacio “Juani” Brown brings international coaching experience and a deep understanding of our club’s sporting philosophy.</p>
+      <div class="hch__ctas">
+        <a class="psl-btn cta-primary" href="__URL_COACH__"><span>Meet the coach</span> <span aria-hidden="true">→</span></a>
+        <a class="psl-btn cta-secondary" href="__URL_TEAM__">Meet the staff</a>
+      </div>
+    </div>
+
+    <img class="hch__photo" src="/assets/cards/cc-001-presentation.webp" alt="Juan Ignacio Brown, Head Coach of Port St. Lucie SC"
+         width="994" height="1323" fetchpriority="high" decoding="async" />
+  </div>
+
+  <div class="hch__divider" role="presentation"></div>
+</section>
