@@ -5,13 +5,14 @@
  * en mobile baja unos px el contenido del hero, para que el titular no quede detrás de las bombitas).
  *  - mountLights: cuelga la guirnalda (render de Blender en capas) del borde de arriba de #hero.
  *  - mountSnow:   canvas fijo con pocos copos, muy lentos. Se pausa con la pestaña oculta.
- *  - mountFog:    vidrio empañado al entrar. Se dibuja con el mouse o el dedo y se despeja solo.
+ *  - mountFog:    vidrio empañado al entrar. Un saludo se escribe solo, se dibuja con el mouse o el dedo
+ *                 y se despeja solo.
  * Respeta prefers-reduced-motion: sin vaho ni nieve, y las luces quedan fijas.
  */
 const HOLIDAY = {
   from: new Date(2026, 11, 1),     // se prende el 1 de diciembre
   until: new Date(2027, 0, 2),     // y se apaga solo el 2 de enero
-  fogHold: 7300,                   // ms con el vidrio empañado antes de empezar a despejarse
+  fogHold: 7800,                   // ms con el vidrio empañado antes de empezar a despejarse
   fogClear: 2700,                  // ms que tarda en despejarse (≈ 10 s en total)
   fogMax: 17000,                   // si están dibujando se espera, pero no más que esto
 };
@@ -190,6 +191,7 @@ function mountFog(layer, params) {
   fog.className = 'hol-fog';
   fog.innerHTML = `
     <div class="hol-fog__glass"></div>
+    <canvas class="hol-fog__ink"></canvas>
     <div class="hol-fog__tip"></div>
     <div class="hol-fog__hint">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c2.6-7 4.6 3.4 7.4-2.4S15 16 17.6 9.6 20.4 8 21 7"/></svg>
@@ -197,6 +199,10 @@ function mountFog(layer, params) {
       <button type="button" class="hol-fog__skip" tabindex="-1">Skip</button>
     </div>`;
   const glass = fog.querySelector('.hol-fog__glass');
+  // Tinta: las letras del saludo, oscuras y translúcidas, encima del vidrio. Sin esto el saludo solo "deja ver"
+  // el sitio, y sobre un titular blanco o una foto no se lee. Lo que dibuja la gente no lleva tinta: ahí se espía.
+  const ink = fog.querySelector('.hol-fog__ink');
+  const ictx = ink.getContext('2d');
   const tip = fog.querySelector('.hol-fog__tip');
   const hint = fog.querySelector('.hol-fog__hint');
   const skip = fog.querySelector('.hol-fog__skip');
@@ -246,6 +252,8 @@ function mountFog(layer, params) {
       mask.width = mw;
       mask.height = mh;
     }
+    ink.width = mw;
+    ink.height = mh;
     dirty = true;
   };
   const trace = (pts) => {
@@ -272,7 +280,7 @@ function mountFog(layer, params) {
       for (const s of strokes) {
         if (!s.pts.length) continue;
         trace(s.pts);
-        mctx.lineWidth = s.width + extra + grow;
+        mctx.lineWidth = s.width + extra * (s.soft || 1) + grow;
         mctx.stroke();
       }
     }
@@ -289,10 +297,28 @@ function mountFog(layer, params) {
       mctx.fill();
     }
   };
+  const paintInk = () => {
+    // Opaca en el canvas; la transparencia se la da la opacidad del elemento (así los cruces no se oscurecen de más).
+    ictx.setTransform(1, 0, 0, 1, 0, 0);
+    ictx.clearRect(0, 0, ink.width, ink.height);
+    ictx.setTransform(scale, 0, 0, scale, 0, 0);
+    ictx.strokeStyle = '#070c0b';
+    ictx.lineCap = ictx.lineJoin = 'round';
+    const from = mctx;                    // trace() dibuja en mctx: se lo presta un momento
+    mctx = ictx;
+    for (const s of strokes) {
+      if (!s.ink || !s.pts.length) continue;
+      trace(s.pts);
+      ictx.lineWidth = s.width + 1.5;
+      ictx.stroke();
+    }
+    mctx = from;
+  };
   const deliver = () => {
     if (!dirty || busy) return;
     dirty = false;
     paintMask();
+    if (state === 'on') paintInk();
     if (live) return;
     busy = true;
     const url = mask.toDataURL('image/png');
@@ -336,31 +362,70 @@ function mountFog(layer, params) {
     }
   };
 
-  /* ── la pista: una estrella que se dibuja sola ── */
-  const starPoints = () => {
-    const R = Math.max(74, Math.min(118, Math.min(vw, vh) * 0.135));      // radio de las puntas
-    const cx = vw * 0.5, cy = vh * (coarse ? 0.42 : 0.45);
-    const wob = [1.0, 0.44, 1.04, 0.47, 0.97, 0.43, 1.03, 0.46, 0.98, 0.45, 1.02];   // a mano alzada: ninguna punta igual
-    const v = wob.map((k, i) => {
-      const a = -Math.PI / 2 + (i * Math.PI) / 5 + (i % 3 - 1) * 0.035;
-      return [cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k];
-    });
-    v[10] = [v[0][0] + 5, v[0][1] - 3];                                    // cierra un poco pasado, como a mano
+  /* ── la pista: "Happy Holiday Season" escrito a mano, trazo por trazo ──
+     Letras de un solo trazo, en el orden en que se escriben. Unidades: altura de mayúscula = 1; x a la derecha,
+     y hacia abajo; línea de base en 0, altura de x en -0.62, descendentes hasta +0.34.
+     { letra: [ancho de avance, [trazo, …]] } con cada trazo como [x0, y0, x1, y1, …] (puntos de paso). */
+  const GLYPHS = {"H":[0.76,[[0.02,-1.0,0.0,-0.5,0.03,0.0],[0.5,-1.0,0.5,-0.5,0.52,0.0],[0.01,-0.5,0.26,-0.53,0.51,-0.5]]],"a":[0.66,[[0.44,-0.47,0.35,-0.59,0.23,-0.63,0.1,-0.56,0.03,-0.34,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.36],[0.45,-0.62,0.45,-0.28,0.48,-0.06,0.57,0.0]]],"p":[0.62,[[0.05,-0.62,0.05,-0.1,0.06,0.34],[0.06,-0.42,0.16,-0.58,0.3,-0.63,0.43,-0.52,0.47,-0.3,0.4,-0.08,0.26,0.0,0.12,-0.04,0.06,-0.14]]],"y":[0.58,[[0.02,-0.62,0.12,-0.3,0.24,-0.04],[0.48,-0.62,0.34,-0.25,0.2,0.08,0.08,0.29,-0.03,0.34]]],"o":[0.62,[[0.28,-0.62,0.12,-0.56,0.03,-0.34,0.08,-0.1,0.24,0.0,0.4,-0.08,0.48,-0.3,0.42,-0.54,0.26,-0.63]]],"l":[0.28,[[0.05,-1.02,0.05,-0.5,0.06,-0.12,0.13,0.0]]],"i":[0.25,[[0.05,-0.6,0.05,-0.3,0.06,0.0],[0.05,-0.87]]],"d":[0.66,[[0.44,-0.48,0.34,-0.6,0.22,-0.63,0.09,-0.55,0.03,-0.33,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.32],[0.46,-1.02,0.46,-0.5,0.47,-0.1,0.51,0.0]]],"S":[0.68,[[0.47,-0.84,0.36,-0.97,0.2,-1.0,0.07,-0.9,0.05,-0.72,0.16,-0.57,0.33,-0.47,0.46,-0.33,0.46,-0.14,0.33,-0.02,0.16,0.0,0.03,-0.12]]],"e":[0.62,[[0.05,-0.31,0.25,-0.33,0.45,-0.36,0.43,-0.53,0.28,-0.63,0.12,-0.56,0.03,-0.33,0.09,-0.1,0.25,0.0,0.45,-0.1]]],"s":[0.54,[[0.4,-0.52,0.28,-0.62,0.14,-0.6,0.06,-0.46,0.16,-0.34,0.32,-0.26,0.39,-0.13,0.3,-0.02,0.16,0.0,0.04,-0.09]]],"n":[0.63,[[0.05,-0.62,0.05,-0.3,0.06,0.0],[0.06,-0.4,0.16,-0.57,0.3,-0.63,0.41,-0.52,0.44,-0.3,0.45,0.0]]]," ":[0.5,[]]};
+  const GREETING = { wide: ['Happy Holiday Season'], narrow: ['Happy', 'Holiday', 'Season'] };
+  const smooth = (flat) => {                       // Catmull-Rom por los puntos de paso → trazo denso
     const pts = [];
-    for (let i = 0; i < v.length - 1; i++) {
+    for (let i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
+    if (pts.length < 3) return pts;
+    const P = [pts[0], ...pts, pts[pts.length - 1]], out = [];
+    for (let i = 1; i < P.length - 2; i++) {
       for (let j = 0; j < 7; j++) {
-        const t = j / 7, bow = Math.sin(t * Math.PI) * 0.05 * (i % 2 ? -1 : 1);
-        const dx = v[i + 1][0] - v[i][0], dy = v[i + 1][1] - v[i][1];
-        pts.push([v[i][0] + dx * t - dy * bow, v[i][1] + dy * t + dx * bow]);
+        const t = j / 7, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map((k) => 0.5 * (2 * P[i][k] + (P[i + 1][k] - P[i - 1][k]) * t
+          + (2 * P[i - 1][k] - 5 * P[i][k] + 4 * P[i + 1][k] - P[i + 2][k]) * t2
+          + (3 * P[i][k] - P[i - 1][k] - 3 * P[i + 1][k] + P[i + 2][k]) * t3)));
       }
     }
-    pts.push(v[10]);
-    return pts;
+    out.push(pts[pts.length - 1]);
+    return out;
+  };
+  const greeting = () => {
+    const narrow = vw < 720;
+    const lines = narrow ? GREETING.narrow : GREETING.wide;
+    const widthOf = (text) => [...text].reduce((w, ch) => w + (GLYPHS[ch] ? GLYPHS[ch][0] : 0.5), 0);
+    const em = Math.min(narrow ? 78 : 104, (vw * (narrow ? 0.78 : 0.84)) / Math.max(...lines.map(widthOf)));
+    const lead = em * 1.44;
+    const hero = document.getElementById('hero');
+    const top = hero ? Math.max(0, hero.getBoundingClientRect().top) : vh * 0.08;      // justo debajo de la nav
+    // Escritorio: una línea en la franja oscura de arriba del hero, sobre las luces. Mobile: tres líneas al centro.
+    let y = narrow ? Math.max(top + em * 1.2, vh * 0.47 - (lead * (lines.length - 1) + em * 0.34) / 2) : top + em * 1.46;
+    const rand = holPrng(7);                        // la misma letra en cada carga: está elegida, no librada al azar
+    const items = [];
+    let total = 0;
+    for (const text of lines) {
+      let x = (vw - widthOf(text) * em) / 2;
+      for (const ch of text) {
+        const glyph = GLYPHS[ch];
+        const rot = (rand() - 0.5) * 0.09, size = 0.95 + rand() * 0.1, dy = (rand() - 0.5) * 0.06, gap = (rand() - 0.4) * 0.035;
+        if (glyph) {
+          for (const flat of glyph[1]) {
+            const pts = smooth(flat).map(([px, py]) => {
+              const sx = px * size, sy = py * size;
+              const rx = sx * Math.cos(rot) - sy * Math.sin(rot), ry = sx * Math.sin(rot) + sy * Math.cos(rot);
+              return [Math.round((x + (rx - ry * 0.09) * em) * 10) / 10, Math.round((y + (ry + dy) * em) * 10) / 10];   // 0.09: algo inclinada
+            });
+            let len = em * 0.16;                    // un punto (el de la i) también lleva su tiempo
+            for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            items.push({ pts, len, s: null });
+            total += len;
+          }
+        }
+        x += ((glyph ? glyph[0] : 0.5) + gap) * em;
+      }
+      y += lead;
+    }
+    // tinta: más cargada en mobile, donde el saludo cae sobre el titular y la foto
+    return { items, total, width: Math.max(9, em * 0.155), tint: narrow ? 0.74 : 0.4, start: performance.now(), dur: 3400, drips: 0 };
   };
 
   /* ── estado y reloj ── */
   let state = 'on', t0 = 0, cur = null, lastDraw = 0, raf = 0, prev = 0;
-  let demo = null;                      // { pts, s, start }
+  let demo = null;                      // el saludo que se escribe solo: { items, total, width, start, dur }
   let tClear = 0, clearDur = 0;
 
   const finish = () => {
@@ -387,6 +452,8 @@ function mountFog(layer, params) {
     }
     glass.style.transition = `opacity ${clearDur}ms cubic-bezier(.5,.05,.6,.95)`;
     glass.style.opacity = '0';
+    ink.style.transition = `opacity ${Math.round(clearDur * 0.55)}ms ease`;
+    ink.style.opacity = '0';
     setTimeout(finish, clearDur + 140);
   };
   function quick() { clear(true); }
@@ -397,13 +464,28 @@ function mountFog(layer, params) {
     prev = now;
 
     if (demo) {
-      const p = Math.min(1, (now - demo.start) / 1700);
-      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      const upto = Math.max(1, Math.round(e * demo.pts.length));
-      if (upto !== demo.s.pts.length) { demo.s.pts = demo.pts.slice(0, upto); dirty = true; }
-      const head = demo.pts[upto - 1];
-      tip.style.transform = `translate(${head[0]}px, ${head[1]}px)`;
-      if (p >= 1) { tip.classList.remove('is-on'); dripsFrom(demo.s); demo = null; }
+      const p = Math.min(1, (now - demo.start) / demo.dur);
+      let left = (p * 0.82 + (p * p * (3 - 2 * p)) * 0.18) * demo.total;     // parejo, con arranque y final suaves
+      let head = null;
+      for (const it of demo.items) {
+        if (left <= 0) break;
+        const upto = Math.max(1, Math.round(Math.min(1, left / it.len) * it.pts.length));
+        if (!it.s) { it.s = newStroke(demo.width); it.s.soft = 0.5; it.s.ink = true; }
+        if (it.s.pts.length !== upto) {
+          it.s.pts = it.pts.slice(0, upto);
+          dirty = true;
+          if (upto === it.pts.length && it.pts.length > 1 && demo.drips < 6 && Math.random() < 0.24) {   // alguna letra chorrea
+            demo.drips += 1;
+            let low = it.pts[0];
+            it.pts.forEach((q) => { if (q[1] > low[1]) low = q; });
+            spawnDrip(low[0], low[1] + demo.width * 0.42, 500 + Math.random() * 2200);
+          }
+        }
+        head = it.pts[upto - 1];
+        left -= it.len;
+      }
+      if (head) tip.style.transform = `translate(${head[0]}px, ${head[1]}px)`;
+      if (p >= 1) { tip.classList.remove('is-on'); demo = null; }
     }
 
     for (const d of drips) {
@@ -467,7 +549,9 @@ function mountFog(layer, params) {
     hint.classList.add('is-on');
     setTimeout(() => {
       if (state !== 'on' || cur || strokes.length) return;       // si ya están dibujando, no hace falta la pista
-      demo = { pts: starPoints(), s: newStroke(WIDTH - 6), start: performance.now() };
+      demo = greeting();
+      ink.style.opacity = String(demo.tint);
+      tip.style.setProperty('--tip', `${Math.round(demo.width + 12)}px`);
       tip.classList.add('is-on');
     }, 550);
   };

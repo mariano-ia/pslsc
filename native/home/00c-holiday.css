@@ -133,14 +133,24 @@
 }
 .hol-fog.no-blur .hol-fog__glass { background-color: rgba(190, 204, 210, .74); }
 
-/* La yema del dedo que dibuja la pista */
+/* La tinta del saludo: canvas chico estirado a toda la pantalla (los bordes quedan blandos, como el trazo) */
+.hol-fog__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* La yema del dedo que escribe el saludo (--tip: su tamaño, lo pone el JS según el trazo) */
 .hol-fog__tip {
   position: absolute;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
+  width: var(--tip, 34px);
+  height: var(--tip, 34px);
+  margin: calc(var(--tip, 34px) / -2) 0 0 calc(var(--tip, 34px) / -2);
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, .55);
   background: rgba(255, 255, 255, .10);
