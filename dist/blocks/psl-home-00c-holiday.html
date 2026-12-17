@@ -1,0 +1,469 @@
+<!-- PSL SC - bloque home/00c-holiday. Pegar en un widget HTML de WordPress.
+     Assets y fuentes hosteados en __PSL_ASSET_BASE__/ (ver dist/UPLOAD.md).
+     El JS va como data: URI en el src (WordPress corrompe el JS que va como texto). -->
+<style>
+@font-face{font-family:'Ferryman';font-weight:800;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Ferryman-ExtraBold.woff2) format('woff2');}
+@font-face{font-family:'Ferryman';font-weight:700;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Ferryman-Bold.woff2) format('woff2');}
+@font-face{font-family:'Druk';font-weight:500;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Druk-Medium.woff2) format('woff2');}
+@font-face{font-family:'Druk';font-weight:700;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Druk-Bold.woff2) format('woff2');}
+@font-face{font-family:'Druk';font-weight:800;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Druk-Heavy.woff2) format('woff2');}
+@font-face{font-family:'Druk';font-weight:900;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Druk-Super.woff2) format('woff2');}
+@font-face{font-family:'Druk Text Wide';font-weight:500;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/DrukTextWide-Medium.woff2) format('woff2');}
+@font-face{font-family:'Druk Text Wide';font-weight:800;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/DrukTextWide-Heavy.woff2) format('woff2');}
+@font-face{font-family:'Proxima Nova';font-weight:400;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/ProximaNova-Regular.woff2) format('woff2');}
+@font-face{font-family:'Proxima Nova';font-weight:600;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/ProximaNova-Semibold.woff2) format('woff2');}
+@font-face{font-family:'Proxima Nova';font-weight:700;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/ProximaNova-Bold.woff2) format('woff2');}
+@font-face{font-family:'Cabazon';font-weight:400;font-style:normal;font-display:swap;src:url(__PSL_ASSET_BASE__/fonts/Cabazon-Regular.woff2) format('woff2');}
+.pslsc, .pslsc *, .pslsc *::before, .pslsc *::after { box-sizing: border-box; }
+.pslsc { width:100%; font-family:var(--font-body); color:var(--color-text); line-height:normal; -webkit-font-smoothing:antialiased; }
+.pslsc h1,.pslsc h2,.pslsc h3,.pslsc h4,.pslsc h5,.pslsc h6,.pslsc p,.pslsc ul,.pslsc ol,.pslsc li,.pslsc figure,.pslsc blockquote,.pslsc dl,.pslsc dd { margin:0; padding:0; color:inherit; font:inherit; text-transform:none; }
+.pslsc ul,.pslsc ol { list-style:none; }
+.pslsc a { color:inherit; text-decoration:none; }
+.pslsc img,.pslsc video,.pslsc canvas,.pslsc svg { display:block; max-width:100%; }
+.pslsc button,.pslsc input,.pslsc textarea,.pslsc select { font:inherit; color:inherit; }
+.pslsc ::selection { background:var(--color-aqua); color:var(--color-black); }
+.pslsc--bleed { width:var(--psl-vw,100vw); max-width:var(--psl-vw,100vw); margin-left:calc(50% - var(--psl-vw,100vw)/2); margin-right:calc(50% - var(--psl-vw,100vw)/2); }
+.pslsc .psl-diag { font:12px/1.5 ui-monospace,Menlo,monospace; margin-top:16px; padding:9px 12px; border-radius:6px; background:#FF0033; color:#fff; word-break:break-word; }
+.pslsc .psl-diag.is-ok { background:rgba(14,140,121,.12); color:var(--color-aqua-deep); }
+.pslsc{--color-aqua:        #AAF6E6;   
+  --color-aqua-deep:   #0E8C79;   
+  --color-black:       #000000;
+  --color-white:       #FFFFFF;
+  --color-red-marine:  #FF0033;   
+  --color-school-red:  #FF0048;   
+
+  
+  --color-sand:      #E9D4A7;   
+  --color-sand-deep: #8A6A2E;   
+  --color-sea:       #06201C;   
+
+  
+  --color-ink:      #0C0C0A;   
+  --color-ink-2:    #131118;   
+  --color-ink-3:    #16150F;   
+  --color-paper:      #F4F1EA;   
+  --color-paper-2:    #EDE8DE;   
+  --color-paper-card: #FFFFFF;   
+  --color-paper-line: rgba(0,0,0,.09);
+
+  
+  --color-text:            #F4F1EA;   
+  --color-text-muted:      rgba(244,241,234,.68);
+  --color-text-faint:      rgba(244,241,234,.5);
+  --color-text-on-paper:       #0C0C0A;
+  --color-text-on-paper-muted: rgba(12,12,10,.62);
+  --color-text-on-paper-faint: rgba(12,12,10,.45);
+
+  
+  --color-line:        rgba(244,241,234,.1);
+  --color-line-strong: rgba(244,241,234,.16);
+
+  
+  --color-bg: var(--color-ink);
+  --color-bg-elevated: var(--color-ink-2);
+  --color-border: var(--color-line);
+  --color-whatsapp: #25d366;
+  --color-jersey-viewer-bg: #0C0C0A;
+  
+  --color-teal: var(--color-aqua);
+  --color-teal-bright: var(--color-aqua);
+  --color-teal-ink: var(--color-aqua-deep);
+  --color-sky: var(--color-aqua);
+
+  
+  --font-hero:    'Ferryman', Georgia, serif;
+  --font-display: 'Druk', 'Arial Narrow', sans-serif;
+  --font-label:   'Druk Text Wide', 'Arial Narrow', sans-serif;
+  --font-body:    'Proxima Nova', system-ui, sans-serif;   
+  --font-detail:  'Cabazon', 'Druk', serif;
+  --font-mono:    var(--font-label);   
+
+  
+  --ls-display: 0.02em;
+
+  
+  --fs-hero:  clamp(52px, 8.6vw, 138px);
+  --fs-h2:    clamp(34px, 5.4vw, 72px);
+  --fs-h3:    clamp(20px, 2vw, 26px);
+  --fs-card-title: 21px;
+  --fs-body-lg: clamp(15px, 1.4vw, 19px);
+  --fs-body:  16px;
+  --fs-small: 13.5px;
+
+  
+  --fs-kicker: 11px;
+  --fs-label:  10.5px;
+  --ls-kicker: .14em;
+  --ls-label:  .12em;
+
+  
+  --fs-counter: clamp(40px, 5vw, 72px);
+  --font-feature-counter: 'tabular-nums';
+
+  --lh-tight: .9;
+  --lh-normal: 1.6;
+
+  
+  --container: 1320px;
+  --gutter: clamp(22px, 5vw, 56px);
+  --section-pad: clamp(84px, 11vw, 150px);   
+
+  
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 1rem;
+  --space-4: 1.5rem;   --space-5: 2.5rem;  --space-6: 4rem;
+
+  
+  --radius-sm: 5px;  --radius-md: 14px;  --radius-lg: 18px;  --radius-pill: 100px;
+
+  
+  --ease-jersey-drag: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-jersey-drag-min: 400ms;
+  --duration-jersey-drag-max: 600ms;
+  --duration-wall-slide-in: 300ms;
+  --ease-wall-slide-in: ease-out;
+  --duration-wall-highlight: 2500ms;
+  --duration-counter-highlight: 1500ms;
+
+  
+  --ease-out-soft:    cubic-bezier(.22, .61, .36, 1);   
+  --ease-out-expo:    cubic-bezier(.16, 1, .3, 1);      
+  --ease-in-out-soft: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast:   240ms;
+  --dur-med:    460ms;
+  --dur-reveal: 720ms;   
+  --reveal-shift: 22px;  
+  --stagger: 80ms;       
+
+  
+  --z-sticky-cta: 40;  --z-nav: 50;  --z-modal: 200;}
+
+
+
+@keyframes psl-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.82)} }
+
+@keyframes psl-marq  { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+@keyframes psl-rise  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+@keyframes psl-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+
+@keyframes psl-hero-in   { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+@keyframes psl-float     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+@keyframes psl-draw-x    { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+@keyframes psl-scroll-cue{ 0%{opacity:0;transform:translateY(-4px)} 35%{opacity:1} 100%{opacity:0;transform:translateY(10px)} }
+
+@keyframes psl-ping      { 0%{transform:scale(.5);opacity:.8} 100%{transform:scale(2.6);opacity:0} }
+
+@keyframes psl-sheen     { 0%{background-position:-140% 0} 60%,100%{background-position:140% 0} }
+
+@keyframes psl-grad-flow { 0%{background-position:0% 50%} 100%{background-position:-200% 50%} }
+.pslsc *, .pslsc *::before, .pslsc *::after{box-sizing: border-box;}
+.pslsc .psl-container{max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);}
+.pslsc .surface-ink{background: var(--color-ink);   color: var(--color-text);}
+.pslsc .surface-paper{background: var(--color-paper); color: var(--color-text-on-paper);}
+.pslsc .surface-aqua{background: var(--color-aqua);  color: var(--color-black);}
+.pslsc .psl-kicker{font: 500 var(--fs-kicker)/1 var(--font-label);
+  letter-spacing: var(--ls-kicker);
+  color: var(--color-aqua);
+  text-transform: uppercase;}
+.pslsc .surface-paper .psl-kicker{color: var(--color-aqua-deep);}
+.pslsc .psl-h2{margin: 18px 0 0;
+  font: 800 var(--fs-h2)/0.98 var(--font-display);
+  letter-spacing: var(--ls-display);
+  text-transform: none;
+  text-wrap: balance;}
+.pslsc .psl-btn{display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 14px/1 var(--font-body);   
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 140ms ease, background 160ms ease, border-color 160ms ease;}
+.pslsc .psl-btn:hover{transform: translateY(-1px);}
+.pslsc .cta-primary{background: var(--color-aqua); color: var(--color-black);}
+.pslsc .cta-primary:hover{background: var(--color-white);}
+.pslsc .cta-secondary{background: transparent; color: currentColor; border: 1px solid rgba(244,241,234,.28);}
+.pslsc .surface-paper .cta-secondary{border-color: rgba(0,0,0,.22);}
+.pslsc .tnum{font-variant-numeric: var(--font-feature-counter);}
+.pslsc .psl-motion [data-reveal]{opacity: 0;
+  transform: translateY(var(--reveal-shift, 22px));
+  transition: opacity var(--dur-reveal, 720ms) var(--ease-out-soft, ease),
+              transform var(--dur-reveal, 720ms) var(--ease-out-soft, ease);
+  transition-delay: var(--reveal-delay, 0ms);}
+.pslsc .psl-motion [data-reveal="left"]{transform: translateX(calc(-1 * var(--reveal-shift, 22px)));}
+.pslsc .psl-motion [data-reveal="right"]{transform: translateX(var(--reveal-shift, 22px));}
+.pslsc .psl-motion [data-reveal="scale"]{transform: scale(.94);}
+.pslsc .psl-motion [data-reveal="mask"]{opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-reveal, 720ms) var(--ease-out-expo, ease);
+  transition-delay: var(--reveal-delay, 0ms);}
+.pslsc .psl-motion [data-reveal].is-revealed{opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);}
+.pslsc [data-spotlight]{position: relative;}
+.pslsc [data-spotlight]::after{content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -20%),
+              rgba(170, 246, 230, .16), transparent 62%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  z-index: 1;}
+.pslsc .surface-paper [data-spotlight]::after, .pslsc [data-spotlight].on-paper::after{background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -20%),
+              rgba(14, 140, 121, .12), transparent 62%);}
+.pslsc [data-spotlight]:hover::after{opacity: 1;}
+.pslsc [data-spotlight] > *{position: relative; z-index: 2;}
+.pslsc [data-tilt]{transition: transform 300ms var(--ease-out-soft, ease); transform-style: preserve-3d;}
+.pslsc [data-magnetic]{transition: transform 300ms var(--ease-out-soft, ease); will-change: transform;}
+.pslsc [data-parallax]{will-change: transform;}
+.pslsc .nav__progress{position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--color-aqua), var(--color-red-marine));
+  z-index: 1;}
+.pslsc .nav.is-scrolled{background: rgba(12, 12, 10, .92);
+  box-shadow: 0 1px 24px rgba(0, 0, 0, .34);}
+.pslsc .nav__links a{position: relative; transition: color 160ms ease;}
+.pslsc .nav__links a.is-active{color: var(--color-text);}
+.pslsc .nav__links a.is-active::after{content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--color-aqua);
+  border-radius: 2px;}
+.pslsc .psl-grain{position: fixed;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+  opacity: .035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;}
+.pslsc .psl-cursor-glow{position: fixed;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  margin: -65px 0 0 -65px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(circle, rgba(170, 246, 230, .11), rgba(170, 246, 230, 0) 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 400ms ease;}
+.pslsc .psl-cursor-glow.is-on{opacity: 1;}
+.pslsc .psl-seam--from-ink, .pslsc .psl-seam--from-paper{position: relative;}
+.pslsc .psl-seam--from-ink::before, .pslsc .psl-seam--from-paper::before{content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 90px;
+  pointer-events: none;
+  z-index: 0;}
+.pslsc .psl-seam--from-ink::before{background: linear-gradient(180deg, rgba(12, 12, 10, .16), transparent);}
+.pslsc .psl-seam--from-paper::before{background: linear-gradient(180deg, rgba(244, 241, 234, .07), transparent);}
+
+
+@media (prefers-reduced-motion: reduce) {.pslsc .psl-motion [data-reveal]{opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;}
+.pslsc .psl-grain, .pslsc .psl-cursor-glow{display: none !important;}
+.pslsc .nav__inner{transition: none !important;}}
+.pslsc .hol-anchor{display: none;}
+.pslsc .hol-lights{--hol-s: 1;                          
+  position: absolute;
+  z-index: 0;                          
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(280px * var(--hol-s));
+  overflow: hidden;
+  pointer-events: none;}
+
+@media (max-width: 1000px) {.pslsc .hol-lights{--hol-s: .82;}}
+
+@media (max-width: 720px) {.pslsc .hol-lights{--hol-s: .62;}
+.pslsc .hol-lit > .psl-container{margin-top: 30px;}}
+.pslsc .hol-lights__plate{position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(150px * var(--hol-s));
+  background-image: url('__PSL_ASSET_BASE__/assets/holiday/lights-plate.webp');
+  background-repeat: repeat-x;
+  background-size: calc(840px * var(--hol-s)) calc(150px * var(--hol-s));
+  background-position: var(--hol-x, 0px) 0;
+  opacity: 0;
+  transition: opacity .6s ease;}
+.pslsc .hol-lights.is-on .hol-lights__plate{opacity: 1;}
+.pslsc .hol-bulb{position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(320px * var(--hol-s));
+  height: calc(280px * var(--hol-s));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateX(var(--x, 0px));
+  opacity: 0;
+  will-change: opacity;}
+.pslsc .hol-bulb--0{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-00.webp');}
+.pslsc .hol-bulb--1{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-01.webp');}
+.pslsc .hol-bulb--2{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-02.webp');}
+.pslsc .hol-bulb--3{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-03.webp');}
+.pslsc .hol-bulb--4{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-04.webp');}
+.pslsc .hol-bulb--5{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-05.webp');}
+.pslsc .hol-bulb--6{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-06.webp');}
+.pslsc .hol-bulb--7{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-07.webp');}
+.pslsc .hol-bulb--8{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-08.webp');}
+.pslsc .hol-bulb--9{background-image: url('__PSL_ASSET_BASE__/assets/holiday/bulb-09.webp');}
+.pslsc .hol-lights.is-on .hol-bulb{opacity: 1;
+  animation: hol-on .5s ease-out var(--on, 0s) backwards,
+             var(--anim, hol-steady) var(--dur, 9s) ease-in-out var(--delay, 2s) infinite;}
+
+@keyframes hol-on { from { opacity: 0; } 55% { opacity: .75; } 70% { opacity: .45; } to { opacity: 1; } }
+
+
+@keyframes hol-steady  { 0%, 100% { opacity: 1; } 50% { opacity: .92; } }
+
+@keyframes hol-twinkle { 0%, 40%, 53%, 100% { opacity: 1; } 44%, 47% { opacity: .08; } }
+
+@keyframes hol-blink   { 0%, 18%, 27%, 60%, 68%, 100% { opacity: 1; } 21.5%, 23.5% { opacity: .1; } 63.5%, 64.5% { opacity: .28; } }
+
+@keyframes hol-breathe { 0%, 100% { opacity: 1; } 45%, 55% { opacity: .42; } }
+.pslsc .hol{position: static;}
+.pslsc .hol-snow{position: fixed;
+  z-index: 45;                         
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;}
+.pslsc .hol-snow.is-on{opacity: 1;}
+.pslsc .hol-fog{position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;                  
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+  
+  animation: hol-fog-failsafe 1ms linear 26s forwards;}
+
+@keyframes hol-fog-failsafe { to { visibility: hidden; pointer-events: none; } }
+.pslsc .hol-fog.is-out{pointer-events: none;}
+.pslsc .hol-fog__glass{position: absolute;
+  inset: 0;
+  background-color: rgba(206, 220, 226, .30);
+  background-size: 110px 110px, auto, auto, auto;
+  background-image:
+    var(--hol-grain, none),
+    radial-gradient(60% 50% at 18% 22%, rgba(232, 240, 244, .16), transparent 70%),
+    radial-gradient(55% 60% at 84% 70%, rgba(232, 240, 244, .14), transparent 72%),
+    radial-gradient(120% 120% at 50% 45%, transparent 35%, rgba(226, 236, 240, .16) 100%);
+  -webkit-backdrop-filter: blur(11px) saturate(.72) brightness(1.1);
+  backdrop-filter: blur(11px) saturate(.72) brightness(1.1);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: opacity;}
+.pslsc .hol-fog.no-blur .hol-fog__glass{background-color: rgba(190, 204, 210, .74);}
+.pslsc .hol-fog__tip{position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .10);
+  box-shadow: 0 0 18px rgba(255, 255, 255, .22);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;}
+.pslsc .hol-fog__tip.is-on{opacity: 1;}
+.pslsc .hol-fog__hint{position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 9vh, 84px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(12, 12, 10, .62);
+  color: #F4F1EA;
+  font: 800 11px/1 var(--font-label, 'Druk Text Wide', 'Arial Narrow', sans-serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  transition: opacity .5s ease, transform .5s ease;
+  cursor: default;}
+.pslsc .hol-fog__hint.is-on{opacity: 1; transform: translate(-50%, 0);}
+.pslsc .hol-fog.is-out .hol-fog__hint{opacity: 0; transition-duration: .3s;}
+.pslsc .hol-fog__hint svg{width: 18px; height: 18px; flex: none; color: var(--color-aqua, #AAF6E6);}
+.pslsc .hol-fog__skip{position: relative;
+  margin: 0;
+  padding: 9px 14px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(244, 241, 234, .14);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  overflow: hidden;}
+.pslsc .hol-fog__skip:hover{background: rgba(244, 241, 234, .24);}
+.pslsc .hol-fog__skip::after{content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--color-aqua, #AAF6E6);
+  transform-origin: left center;
+  transform: scaleX(var(--left, 1));}
+
+
+@media (prefers-reduced-motion: reduce) {.pslsc .hol-fog, .pslsc .hol-snow{display: none;}
+.pslsc .hol-lights.is-on .hol-bulb{animation: none;}}
+</style>
+
+<div class="pslsc pslsc--bleed" data-psl-block="home/00c-holiday">
+<div class="hol-anchor" data-holiday hidden></div>
+<p class="psl-diag" id="psl-diag">&#10060; El script del bloque no se ejecuto (o fue removido)</p>
+</div>
+
+<script src="data:text/javascript;charset=utf-8,%0A(function(){%0A  function el(){return document.getElementById('psl-diag');}%0A  window.addEventListener('error',function(e){%0A    var d=el(); if(!d) return;%0A    d.textContent='\u274C El JS del bloque fallo: '+(e.message||'error')+'  ('+(e.lineno||'?')+')';%0A    d.className='psl-diag';%0A  },true);%0A  window.__pslDiag=function(){%0A    var d=el(); if(!d) return;%0A    d.textContent='\u2705 JS OK - ancho util '+document.documentElement.clientWidth+'px';%0A    d.className='psl-diag is-ok';%0A  };%0A})();%0A"></script>
+<script type="module" src="data:text/javascript;charset=utf-8,/**%0A * Holiday (Navidad 2026) — guirnalda de luces, nieve y vidrio empañado. Ver 00c-holiday.html.%0A *%0A * Vanilla, sin dependencias. Todo es decorativo: no toca el contenido de la página (lo único de layout es que%0A * en mobile baja unos px el contenido del hero, para que el titular no quede detrás de las bombitas).%0A *  - mountLights: cuelga la guirnalda (render de Blender en capas) del borde de arriba de %23hero.%0A *  - mountSnow:   canvas fijo con pocos copos, muy lentos. Se pausa con la pestaña oculta.%0A *  - mountFog:    vidrio empañado al entrar. Se dibuja con el mouse o el dedo y se despeja solo.%0A * Respeta prefers-reduced-motion: sin vaho ni nieve, y las luces quedan fijas.%0A */%0Aconst HOLIDAY = {%0A  from: new Date(2026, 11, 1),     // se prende el 1 de diciembre%0A  until: new Date(2027, 0, 2),     // y se apaga solo el 2 de enero%0A  fogHold: 7300,                   // ms con el vidrio empañado antes de empezar a despejarse%0A  fogClear: 2700,                  // ms que tarda en despejarse (≈ 10 s en total)%0A  fogMax: 17000,                   // si están dibujando se espera, pero no más que esto%0A};%0A%0A/* LIGHTS:BEGIN — lo escribe tools/holiday/lights_post.py: ancho del tramo y x de cada bombita (px de CSS) */%0Aconst LIGHTS = { tile: 840, sprite: 320, bulbs: [-129, -35.5, 72.5, 129.5, 250, 290.5, 389.5, 457.5, 552.5, 662.5] };%0A/* LIGHTS:END */%0A%0Aconst holPrng = (seed) =%3E () =%3E {           // mulberry32: mismo titileo en cada carga y en cada resize%0A  seed = (seed + 0x6D2B79F5) | 0;%0A  let t = Math.imul(seed ^ (seed %3E%3E%3E 15), 1 | seed);%0A  t = (t + Math.imul(t ^ (t %3E%3E%3E 7), 61 | t)) ^ t;%0A  return ((t ^ (t %3E%3E%3E 14)) %3E%3E%3E 0) / 4294967296;%0A};%0A%0A/* ══════════ 1 · Guirnalda ══════════ */%0Afunction mountLights() {%0A  const start = (hero) =%3E {%0A    if (hero.querySelector(':scope %3E .hol-lights')) return;%0A    const wrap = document.createElement('div');%0A    wrap.className = 'hol-lights';%0A    wrap.setAttribute('aria-hidden', 'true');%0A    wrap.innerHTML = '%3Cdiv class=%22hol-lights__plate%22%3E%3C/div%3E';%0A    // Antes del contenido: queda delante del fondo del hero y detrás del texto y de la foto.%0A    hero.insertBefore(wrap, hero.querySelector(':scope %3E .psl-container'));%0A    hero.classList.add('hol-lit');%0A    if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';%0A%0A    let key = '';%0A    const build = () =%3E {%0A      const s = parseFloat(getComputedStyle(wrap).getPropertyValue('--hol-s')) || 1;%0A      const w = wrap.clientWidth;%0A      if (!w || key === `${w}|${s}`) return;%0A      key = `${w}|${s}`;%0A      wrap.querySelectorAll('.hol-bulb').forEach((b) =%3E b.remove());%0A      const tile = LIGHTS.tile * s;%0A      const n = Math.ceil(w / tile) + 1;%0A      const x0 = Math.round((w - n * tile) / 2);          // el dibujo queda centrado%0A      wrap.style.setProperty('--hol-x', `${x0}px`);%0A      const rand = holPrng(20261225);%0A      const frag = document.createDocumentFragment();%0A      let order = 0;%0A      for (let t = -1; t %3C= n; t++) {%0A        LIGHTS.bulbs.forEach((bx, k) =%3E {%0A          const r1 = rand(), r2 = rand(), r3 = rand();%0A          const left = x0 + t * tile + bx * s;%0A          if (left %3E w || left + LIGHTS.sprite * s %3C 0) return;%0A          const b = document.createElement('i');%0A          b.className = `hol-bulb hol-bulb--${k}`;%0A          // La mayoría queda fija; el resto titila, parpadea o respira, cada una a su ritmo.%0A          const anim = r1 %3C 0.26 ? 'hol-twinkle' : r1 %3C 0.38 ? 'hol-blink' : r1 %3C 0.52 ? 'hol-breathe' : 'hol-steady';%0A          const dur = anim === 'hol-steady' ? 3 + r2 * 4 : 6.5 + r2 * 9;%0A          b.style.setProperty('--x', `${left.toFixed(1)}px`);%0A          b.style.setProperty('--anim', anim);%0A          b.style.setProperty('--dur', `${dur.toFixed(2)}s`);%0A          b.style.setProperty('--on', `${(0.2 + order * 0.05).toFixed(2)}s`);%0A          b.style.setProperty('--delay', `${(2.4 + r3 * dur).toFixed(2)}s`);%0A          order += 1;%0A          frag.appendChild(b);%0A        });%0A      }%0A      wrap.appendChild(frag);%0A    };%0A    build();%0A    if (window.ResizeObserver) new ResizeObserver(build).observe(wrap);%0A    else window.addEventListener('resize', build, { passive: true });%0A%0A    // Se enchufa recién cuando las imágenes están: sin bombitas que aparecen de a pedazos.%0A    const urls = new Set();%0A    wrap.querySelectorAll('.hol-lights__plate, .hol-bulb').forEach((el) =%3E {%0A      const m = /url\([%22']?([^%22')]+)[%22']?\)/.exec(getComputedStyle(el).backgroundImage);%0A      if (m) urls.add(m[1]);%0A    });%0A    const load = (src) =%3E new Promise((res) =%3E { const im = new Image(); im.onload = im.onerror = res; im.src = src; });%0A    Promise.race([Promise.all([...urls].map(load)), new Promise((res) =%3E setTimeout(res, 5000))])%0A      .then(() =%3E wrap.classList.add('is-on'));%0A  };%0A%0A  const find = () =%3E document.getElementById('hero');%0A  if (find()) { start(find()); return; }%0A  // En la preview los bloques se inyectan después: esperar al hero.%0A  const mo = new MutationObserver(() =%3E { if (find()) { mo.disconnect(); start(find()); } });%0A  mo.observe(document.documentElement, { childList: true, subtree: true });%0A  setTimeout(() =%3E mo.disconnect(), 20000);%0A}%0A%0A/* ══════════ 2 · Nieve ══════════ */%0Afunction mountSnow(layer) {%0A  const canvas = document.createElement('canvas');%0A  canvas.className = 'hol-snow';%0A  canvas.setAttribute('aria-hidden', 'true');%0A  layer.appendChild(canvas);%0A  const ctx = canvas.getContext('2d');%0A  if (!ctx) return;%0A%0A  // Un copo = un punto blando (fuera de foco). Se dibuja una vez y se estampa.%0A  const SP = 64;%0A  const sprite = document.createElement('canvas');%0A  sprite.width = sprite.height = SP;%0A  const sctx = sprite.getContext('2d');%0A  const grad = sctx.createRadialGradient(SP / 2, SP / 2, 0, SP / 2, SP / 2, SP / 2);%0A  grad.addColorStop(0, 'rgba(255,255,255,1)');%0A  grad.addColorStop(0.32, 'rgba(255,255,255,.8)');%0A  grad.addColorStop(0.68, 'rgba(255,255,255,.2)');%0A  grad.addColorStop(1, 'rgba(255,255,255,0)');%0A  sctx.fillStyle = grad;%0A  sctx.fillRect(0, 0, SP, SP);%0A%0A  let w = 0, h = 0, flakes = [], raf = 0, last = 0;%0A  const make = (anywhere) =%3E {%0A    const z = Math.pow(Math.random(), 1.7);                 // casi todos lejos: chicos, lentos y tenues%0A    const near = z %3E 0.8;%0A    return {%0A      x: Math.random() * w,%0A      y: anywhere ? Math.random() * h : -14,%0A      z,%0A      r: near ? 5 + Math.random() * 3.5 : 1.5 + z * 3.4,     // radio en px de CSS%0A      vy: 8 + z * 24 + Math.random() * 5,                    // px por segundo: tardan medio minuto en cruzar%0A      a: near ? 0.26 : 0.34 + z * 0.5,%0A      sway: 4 + Math.random() * 12,%0A      f: 0.22 + Math.random() * 0.5,%0A      ph: Math.random() * 6.283,%0A    };%0A  };%0A  const resize = () =%3E {%0A    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);%0A    w = window.innerWidth;%0A    h = window.innerHeight;%0A    canvas.width = Math.round(w * dpr);%0A    canvas.height = Math.round(h * dpr);%0A    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);%0A    const want = Math.round(Math.min(64, Math.max(20, (w * h) / 24000)));%0A    while (flakes.length %3C want) flakes.push(make(true));%0A    flakes.length = want;%0A  };%0A  const frame = (t) =%3E {%0A    raf = requestAnimationFrame(frame);%0A    const dt = Math.min(0.05, (t - last) / 1000 || 0);%0A    last = t;%0A    const wind = Math.sin(t / 9000) * 5 + Math.sin(t / 23000) * 3;%0A    ctx.clearRect(0, 0, w, h);%0A    for (const f of flakes) {%0A      f.y += f.vy * dt;%0A      f.x += (wind * (0.4 + f.z) + Math.cos(f.ph + (t / 1000) * f.f) * f.sway) * dt;%0A      if (f.y - f.r %3E h) Object.assign(f, make(false));%0A      if (f.x %3C -12) f.x = w + 10; else if (f.x %3E w + 12) f.x = -10;%0A      ctx.globalAlpha = f.a;%0A      ctx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);%0A    }%0A  };%0A  resize();%0A  window.addEventListener('resize', resize, { passive: true });%0A  document.addEventListener('visibilitychange', () =%3E {%0A    cancelAnimationFrame(raf);%0A    if (!document.hidden) { last = 0; raf = requestAnimationFrame(frame); }%0A  });%0A  raf = requestAnimationFrame(frame);%0A  requestAnimationFrame(() =%3E canvas.classList.add('is-on'));%0A}%0A%0A/* ══════════ 3 · Vidrio empañado ══════════%0A   El vidrio es UN elemento con backdrop-filter (desenfoca de verdad lo que hay atrás) más el velo de la%0A   condensación. Lo dibujado es su máscara: un canvas chico donde opaco = vaho y transparente = despejado.%0A   La máscara se le pasa como imagen (data URL). Dos cosas que no son obvias y costaron probar:%0A     - Safari no acepta un %3Cmask%3E de SVG como máscara de un elemento HTML (Chrome sí): por eso es una imagen.%0A     - Safari NO dibuja el elemento mientras la imagen de la máscara está cargando: si se cambia la url en cada%0A       cuadro, el vaho desaparece entero mientras se dibuja. Por eso cada imagen se precarga (decode) y recién%0A       ahí se cambia. Con precarga no parpadea ni en Chrome ni en WebKit. */%0Afunction mountFog(layer, params) {%0A  const coarse = window.matchMedia('(pointer: coarse)').matches;%0A  const WIDTH = coarse ? 26 : 30;                 // ancho de la yema (px de CSS)%0A  const PASSES = [[10, 0.4], [4.5, 0.55], [0, 1]];   // tres pasadas: el borde del trazo no es un corte seco%0A%0A  const fog = document.createElement('div');%0A  fog.className = 'hol-fog';%0A  fog.innerHTML = `%0A    %3Cdiv class=%22hol-fog__glass%22%3E%3C/div%3E%0A    %3Cdiv class=%22hol-fog__tip%22%3E%3C/div%3E%0A    %3Cdiv class=%22hol-fog__hint%22%3E%0A      %3Csvg viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 aria-hidden=%22true%22%3E%3Cpath d=%22M3 16c2.6-7 4.6 3.4 7.4-2.4S15 16 17.6 9.6 20.4 8 21 7%22/%3E%3C/svg%3E%0A      %3Cspan%3EDraw on the glass%3C/span%3E%0A      %3Cbutton type=%22button%22 class=%22hol-fog__skip%22 tabindex=%22-1%22%3ESkip%3C/button%3E%0A    %3C/div%3E`;%0A  const glass = fog.querySelector('.hol-fog__glass');%0A  const tip = fog.querySelector('.hol-fog__tip');%0A  const hint = fog.querySelector('.hol-fog__hint');%0A  const skip = fog.querySelector('.hol-fog__skip');%0A%0A  const supports = (d) =%3E window.CSS %26%26 CSS.supports %26%26 CSS.supports(d);%0A  if (!supports('backdrop-filter: blur(1px)') %26%26 !supports('-webkit-backdrop-filter: blur(1px)')) fog.classList.add('no-blur');%0A%0A  // Grano fino de la condensación (se genera una vez).%0A  try {%0A    const n = document.createElement('canvas');%0A    n.width = n.height = 220;%0A    const nctx = n.getContext('2d');%0A    const img = nctx.createImageData(220, 220);%0A    for (let i = 0; i %3C 220 * 220; i++) {%0A      const v = Math.random();%0A      img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = 255;%0A      img.data[i * 4 + 3] = v %3E 0.99 ? 46 + Math.random() * 34 : v %3E 0.9 ? 18 : v * 12;%0A    }%0A    nctx.putImageData(img, 0, 0);%0A    glass.style.setProperty('--hol-grain', `url(${n.toDataURL('image/png')})`);%0A  } catch (err) { /* sin grano */ }%0A%0A  const ring = encodeURIComponent('%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22rgba(255,255,255,.12)%22 stroke=%22rgba(255,255,255,.8)%22 stroke-width=%221.5%22/%3E%3C/svg%3E');%0A  fog.style.cursor = `url(%22data:image/svg+xml,${ring}%22) 16 16, crosshair`;%0A  layer.appendChild(fog);%0A%0A  /* ── la máscara ── */%0A  const strokes = [];                   // { pts: [[x, y], …], width }  en px de CSS%0A  const blobs = [];                     // parches por donde se retira el vaho: { x, y, r, wait, now }%0A  let grow = 0;                         // al despejarse, lo dibujado se va abriendo%0A  let vw = 0, vh = 0, scale = 0.5, dirty = false, busy = false, held = null;%0A  let mask = document.createElement('canvas');%0A  let mctx = mask.getContext('2d');%0A  // ?fogmask=canvas (solo para probar en Safari): la máscara es un canvas vivo de CSS, sin pasar por imagen.%0A  const live = params.get('fogmask') === 'canvas' %26%26 typeof document.getCSSCanvasContext === 'function';%0A%0A  const sizeMask = () =%3E {%0A    vw = window.innerWidth;%0A    vh = window.innerHeight;%0A    scale = Math.min(0.5, Math.sqrt(300000 / Math.max(1, vw * vh)));    // chica: se codifica en cada cuadro%0A    const mw = Math.max(2, Math.ceil(vw * scale)), mh = Math.max(2, Math.ceil(vh * scale));%0A    if (live) {%0A      mctx = document.getCSSCanvasContext('2d', 'holfog', mw, mh);%0A      mask = mctx.canvas;%0A      glass.style.setProperty('-webkit-mask-image', '-webkit-canvas(holfog)');%0A    } else {%0A      mask.width = mw;%0A      mask.height = mh;%0A    }%0A    dirty = true;%0A  };%0A  const trace = (pts) =%3E {%0A    mctx.beginPath();%0A    mctx.moveTo(pts[0][0], pts[0][1]);%0A    if (pts.length === 1) { mctx.lineTo(pts[0][0] + 0.01, pts[0][1]); return; }%0A    for (let i = 1; i %3C pts.length - 1; i++) {%0A      mctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);%0A    }%0A    mctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);%0A  };%0A  const paintMask = () =%3E {%0A    mctx.setTransform(1, 0, 0, 1, 0, 0);%0A    mctx.globalCompositeOperation = 'source-over';%0A    mctx.globalAlpha = 1;%0A    mctx.clearRect(0, 0, mask.width, mask.height);%0A    mctx.fillStyle = '%23000';%0A    mctx.fillRect(0, 0, mask.width, mask.height);%0A    mctx.setTransform(scale, 0, 0, scale, 0, 0);          // de acá en más, coordenadas en px de CSS%0A    mctx.globalCompositeOperation = 'destination-out';%0A    mctx.lineCap = mctx.lineJoin = 'round';%0A    for (const [extra, alpha] of PASSES) {%0A      mctx.globalAlpha = alpha;%0A      for (const s of strokes) {%0A        if (!s.pts.length) continue;%0A        trace(s.pts);%0A        mctx.lineWidth = s.width + extra + grow;%0A        mctx.stroke();%0A      }%0A    }%0A    mctx.globalAlpha = 1;%0A    for (const b of blobs) {%0A      if (b.now %3C= 0) continue;%0A      const g = mctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.now);%0A      g.addColorStop(0, 'rgba(0,0,0,.85)');%0A      g.addColorStop(0.38, 'rgba(0,0,0,.46)');%0A      g.addColorStop(1, 'rgba(0,0,0,0)');%0A      mctx.fillStyle = g;%0A      mctx.beginPath();%0A      mctx.arc(b.x, b.y, b.now, 0, 6.2832);%0A      mctx.fill();%0A    }%0A  };%0A  const deliver = () =%3E {%0A    if (!dirty || busy) return;%0A    dirty = false;%0A    paintMask();%0A    if (live) return;%0A    busy = true;%0A    const url = mask.toDataURL('image/png');%0A    const im = new Image();%0A    const apply = () =%3E {%0A      if (state !== 'done') {%0A        glass.style.setProperty('-webkit-mask-image', `url(${url})`);%0A        glass.style.setProperty('mask-image', `url(${url})`);%0A      }%0A      held = im;                         // la imagen queda viva mientras es la máscara%0A      busy = false;%0A    };%0A    im.src = url;%0A    if (im.decode) im.decode().then(apply, apply); else { im.onload = im.onerror = apply; }%0A  };%0A%0A  const newStroke = (width) =%3E { const s = { pts: [], width }; strokes.push(s); return s; };%0A  const addPoint = (s, x, y, min = 2.5) =%3E {%0A    const lastPt = s.pts[s.pts.length - 1];%0A    if (lastPt %26%26 Math.hypot(x - lastPt[0], y - lastPt[1]) %3C min) return false;%0A    s.pts.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);%0A    dirty = true;%0A    return true;%0A  };%0A%0A  /* ── gotas: del trazo se desprende agua que baja despacio ── */%0A  const drips = [];%0A  const spawnDrip = (x, y, wait) =%3E {%0A    if (drips.length %3E= 14) return;%0A    const s = newStroke(2.6 + Math.random() * 2.2);%0A    s.pts.push([x, y]);%0A    drips.push({ s, x, y, len: 34 + Math.random() * 150, run: 0, v: 46 + Math.random() * 54, ph: Math.random() * 6.283, wait });%0A  };%0A  const dripsFrom = (s) =%3E {%0A    if (s.pts.length %3C 2) return;%0A    let low = s.pts[0];%0A    s.pts.forEach((p) =%3E { if (p[1] %3E low[1]) low = p; });%0A    spawnDrip(low[0], low[1] + s.width * 0.42, 500 + Math.random() * 900);%0A    for (let i = 6; i %3C s.pts.length; i += 14) {%0A      if (Math.random() %3C 0.3) spawnDrip(s.pts[i][0], s.pts[i][1] + s.width * 0.42, 900 + Math.random() * 2600);%0A    }%0A  };%0A%0A  /* ── la pista: una estrella que se dibuja sola ── */%0A  const starPoints = () =%3E {%0A    const R = Math.max(74, Math.min(118, Math.min(vw, vh) * 0.135));      // radio de las puntas%0A    const cx = vw * 0.5, cy = vh * (coarse ? 0.42 : 0.45);%0A    const wob = [1.0, 0.44, 1.04, 0.47, 0.97, 0.43, 1.03, 0.46, 0.98, 0.45, 1.02];   // a mano alzada: ninguna punta igual%0A    const v = wob.map((k, i) =%3E {%0A      const a = -Math.PI / 2 + (i * Math.PI) / 5 + (i %25 3 - 1) * 0.035;%0A      return [cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k];%0A    });%0A    v[10] = [v[0][0] + 5, v[0][1] - 3];                                    // cierra un poco pasado, como a mano%0A    const pts = [];%0A    for (let i = 0; i %3C v.length - 1; i++) {%0A      for (let j = 0; j %3C 7; j++) {%0A        const t = j / 7, bow = Math.sin(t * Math.PI) * 0.05 * (i %25 2 ? -1 : 1);%0A        const dx = v[i + 1][0] - v[i][0], dy = v[i + 1][1] - v[i][1];%0A        pts.push([v[i][0] + dx * t - dy * bow, v[i][1] + dy * t + dx * bow]);%0A      }%0A    }%0A    pts.push(v[10]);%0A    return pts;%0A  };%0A%0A  /* ── estado y reloj ── */%0A  let state = 'on', t0 = 0, cur = null, lastDraw = 0, raf = 0, prev = 0;%0A  let demo = null;                      // { pts, s, start }%0A  let tClear = 0, clearDur = 0;%0A%0A  const finish = () =%3E {%0A    if (state === 'done') return;%0A    state = 'done';%0A    cancelAnimationFrame(raf);%0A    window.removeEventListener('wheel', quick);%0A    window.removeEventListener('keydown', quick);%0A    window.removeEventListener('resize', sizeMask);%0A    fog.remove();%0A  };%0A  const clear = (fast) =%3E {%0A    if (state !== 'on') return;%0A    state = 'out';%0A    cur = null;%0A    demo = null;%0A    fog.classList.add('is-out');         // deja de recibir clics: el sitio ya se puede usar%0A    tip.classList.remove('is-on');%0A    clearDur = fast ? 950 : HOLIDAY.fogClear;%0A    tClear = performance.now();%0A    const reach = Math.hypot(vw, vh);%0A    for (let i = 0; i %3C 10; i++) {       // el vaho no se va parejo: se retira por parches, blandos y encimados%0A      blobs.push({ x: Math.random() * vw, y: Math.random() * vh, r: reach * (0.3 + Math.random() * 0.34), wait: Math.random() * 0.45, now: 0 });%0A    }%0A    glass.style.transition = `opacity ${clearDur}ms cubic-bezier(.5,.05,.6,.95)`;%0A    glass.style.opacity = '0';%0A    setTimeout(finish, clearDur + 140);%0A  };%0A  function quick() { clear(true); }%0A%0A  const tick = (now) =%3E {%0A    raf = requestAnimationFrame(tick);%0A    const dt = Math.min(0.05, (now - prev) / 1000 || 0);%0A    prev = now;%0A%0A    if (demo) {%0A      const p = Math.min(1, (now - demo.start) / 1700);%0A      const e = p %3C 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;%0A      const upto = Math.max(1, Math.round(e * demo.pts.length));%0A      if (upto !== demo.s.pts.length) { demo.s.pts = demo.pts.slice(0, upto); dirty = true; }%0A      const head = demo.pts[upto - 1];%0A      tip.style.transform = `translate(${head[0]}px, ${head[1]}px)`;%0A      if (p %3E= 1) { tip.classList.remove('is-on'); dripsFrom(demo.s); demo = null; }%0A    }%0A%0A    for (const d of drips) {%0A      if (d.wait %3E 0) { d.wait -= dt * 1000; continue; }%0A      if (d.run %3E= d.len) continue;%0A      const slow = 1 - (d.run / d.len) * 0.75;               // arranca y se va frenando%0A      d.run += d.v * slow * dt;%0A      d.y += d.v * slow * dt;%0A      d.x += Math.sin(d.ph + d.run * 0.07) * 0.22;%0A      addPoint(d.s, d.x, d.y, 1.5);%0A    }%0A%0A    if (state === 'on' %26%26 t0) {%0A      const elapsed = now - t0;%0A      skip.style.setProperty('--left', Math.max(0, 1 - elapsed / HOLIDAY.fogHold).toFixed(3));%0A      const drawing = cur || now - lastDraw %3C 1100;%0A      if (elapsed %3E= HOLIDAY.fogHold %26%26 (!drawing || elapsed %3E= HOLIDAY.fogMax)) clear(false);%0A    } else if (state === 'out') {%0A      const p = Math.min(1, (now - tClear) / clearDur);%0A      grow = p * p * 150;%0A      for (const b of blobs) {%0A        const q = Math.max(0, (p - b.wait) / (1 - b.wait));%0A        b.now = b.r * (q %3C 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2);%0A      }%0A      dirty = true;%0A    }%0A    deliver();%0A  };%0A%0A  /* ── dibujar ── */%0A  fog.addEventListener('pointerdown', (e) =%3E {%0A    if (state !== 'on' || e.target.closest('.hol-fog__hint') || (e.pointerType === 'mouse' %26%26 e.button !== 0)) return;%0A    e.preventDefault();%0A    cur = newStroke(WIDTH);%0A    addPoint(cur, e.clientX, e.clientY, 0);%0A    lastDraw = performance.now();%0A    try { fog.setPointerCapture(e.pointerId); } catch (err) { /* puntero ya suelto */ }%0A  });%0A  fog.addEventListener('pointermove', (e) =%3E {%0A    if (!cur || state !== 'on') return;%0A    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];%0A    let moved = false;%0A    (evs.length ? evs : [e]).forEach((ev) =%3E { moved = addPoint(cur, ev.clientX, ev.clientY) || moved; });%0A    if (moved) lastDraw = performance.now();%0A  });%0A  const lift = () =%3E { if (cur) { dripsFrom(cur); cur = null; lastDraw = performance.now(); } };%0A  fog.addEventListener('pointerup', lift);%0A  fog.addEventListener('pointercancel', lift);%0A  fog.addEventListener('contextmenu', (e) =%3E e.preventDefault());%0A  skip.addEventListener('click', quick);%0A  window.addEventListener('wheel', quick, { passive: true });    // scrollear lo despeja al instante%0A  window.addEventListener('keydown', quick);%0A  window.addEventListener('resize', sizeMask, { passive: true });%0A  sizeMask();%0A  dirty = false;                                                  // sin trazos todavía: sin máscara, vaho entero%0A%0A  // El reloj arranca con la página ya cargada (o a los 2,8 s, lo que pase primero).%0A  const begin = () =%3E {%0A    if (t0 || state !== 'on') return;%0A    t0 = performance.now();%0A    hint.classList.add('is-on');%0A    setTimeout(() =%3E {%0A      if (state !== 'on' || cur || strokes.length) return;       // si ya están dibujando, no hace falta la pista%0A      demo = { pts: starPoints(), s: newStroke(WIDTH - 6), start: performance.now() };%0A      tip.classList.add('is-on');%0A    }, 550);%0A  };%0A  if (document.readyState === 'complete') setTimeout(begin, 300);%0A  else window.addEventListener('load', () =%3E setTimeout(begin, 300), { once: true });%0A  setTimeout(begin, 2800);%0A  setTimeout(finish, HOLIDAY.fogMax + HOLIDAY.fogClear + 4000);   // por las dudas: nunca queda tapando%0A  raf = requestAnimationFrame(tick);%0A}%0A%0A/* ══════════ arranque ══════════ */%0Afunction initHoliday() {%0A  if (window.__pslHoliday) return;%0A  const params = new URLSearchParams(window.location.search);%0A  const force = params.get('holiday');%0A  const now = new Date();%0A  if (force === 'off' || (force !== 'on' %26%26 (now %3C HOLIDAY.from || now %3E= HOLIDAY.until))) return;%0A  window.__pslHoliday = true;%0A%0A  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;%0A  // Capas fijas fuera de los bloques. El .pslsc es solo para que les llegue el CSS del bloque compilado.%0A  const ns = document.createElement('div');%0A  ns.className = 'pslsc';%0A  const layer = document.createElement('div');%0A  layer.className = 'hol';%0A  ns.appendChild(layer);%0A  document.body.appendChild(ns);%0A%0A  mountLights();%0A  if (reduce) return;%0A  mountSnow(layer);%0A%0A  // Vaho: una vez por visita. En localhost sale siempre, para poder probarlo. ?fog=1 / ?fog=0 lo fuerzan.%0A  const KEY = 'psl-holiday-fog';%0A  let seen = false;%0A  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (err) { /* sin storage */ }%0A  const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);%0A  const fog = params.has('fog') ? params.get('fog') !== '0' : (!seen || local);%0A  if (fog) {%0A    try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* sin storage */ }%0A    mountFog(layer, params);%0A  }%0A}%0A%0A%0A%0A%0Afunction pslVw(){document.documentElement.style.setProperty('--psl-vw',document.documentElement.clientWidth+'px');}%0ApslVw(); addEventListener('resize',pslVw,{passive:true});%0Afunction pslBoot(){ document.querySelectorAll('.pslsc[data-psl-block=%22home/00c-holiday%22]').forEach(function(r){if(r.dataset.pslReady)return;r.dataset.pslReady='1';initHoliday(r);r.dataset.pslBooted='1';}); if(window.__pslDiag) window.__pslDiag(); }%0Aif(document.readyState==='loading') document.addEventListener('DOMContentLoaded',pslBoot); else pslBoot();%0A"></script>

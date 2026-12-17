@@ -35,6 +35,7 @@ PERMALINKS = {
 
 # Bloques a compilar. Nav (00) y News (08) quedan fuera: son nativos del template de USL.
 BLOCKS = [
+    ("home", "00c-holiday"),          # Navidad 2026: guirnalda + nieve + vidrio empañado. Se pega en cualquier parte de la Home; se apaga solo por fecha
     ("home", "01-hero"),
     ("home", "01b-hero-coleccion"),   # campaña Charter Collection: se pega EN LUGAR de 01-hero
     ("home", "01c-coleccion"),        # con hero 01d o al terminar la campaña: va DEBAJO de 02-stats (presentación del Head Coach)

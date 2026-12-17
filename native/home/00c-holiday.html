@@ -1,0 +1,13 @@
+<!--
+  Bloque 00c · Holiday (Navidad 2026) — Home. 🟩 Nativo.
+  Tres capas de temporada, todas las arma 00c-holiday.js (acá solo queda el ancla del bloque):
+    1. Guirnalda de luces: se cuelga del borde de arriba del hero (el que esté: busca #hero). Es un render de
+       Blender en capas (assets/holiday/, ver tools/holiday/) y el navegador solo les mueve la opacidad.
+    2. Nieve: un canvas fijo, pocos copos y muy lentos. No recibe clics.
+    3. Vidrio empañado: al entrar, la pantalla arranca empañada; se puede dibujar con el mouse o el dedo
+       y a los ~10 s se despeja sola. Una vez por visita (sessionStorage).
+  Se prende y se apaga solo por fecha (ver HOLIDAY en el .js). Para sacarlo antes, borrar este bloque.
+  No ocupa lugar en la página: se puede pegar en cualquier parte de la Home.
+  Preview: ?holiday=off lo apaga · ?holiday=on lo fuerza fuera de fecha · ?fog=1 / ?fog=0 fuerza o saltea el vaho.
+-->
+<div class="hol-anchor" data-holiday hidden></div>

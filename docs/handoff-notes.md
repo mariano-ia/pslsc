@@ -408,3 +408,38 @@ El micrositio del **PSLSC Soccer School** es otro sitio: **no va a WordPress** n
 **rama `school`** (código, assets, spec y plan). En esta rama no está. La v1 se mergeó a `main` el 2026-10-07,
 antes de separar la rama, y sale de `main` en el próximo pase de `develop` a producción (con doble check).
 Detalle y pendientes: `school/README.md` en la rama `school`.
+
+---
+
+## Holiday — Navidad 2026 (`native/home/00c-holiday.*`) · EN PREVIEW, sin publicar (2026-12-17)
+
+Tres capas de temporada sobre la **Home**, en un solo bloque que no ocupa lugar en la página:
+
+| Capa | Qué hace | Cómo está hecha |
+|---|---|---|
+| **Guirnalda** | Luces clásicas multicolor colgando del borde de arriba del hero (el que esté: busca `#hero`), detrás del texto y de la foto. Se enchufan en cascada y después titilan, cada una a su ritmo. | Render de **Blender** (Cycles) en capas: `assets/holiday/lights-plate.webp` (el tramo apagado, se repite en horizontal) + `bulb-00…09.webp` (cada bombita encendida, con su resplandor y la luz que derrama). El navegador solo mueve opacidades. 166 KB en total. |
+| **Nieve** | Pocos copos, muy lentos, por toda la página. No recibe clics y queda debajo de la nav. | Un `<canvas>` fijo. Se pausa con la pestaña oculta. |
+| **Vidrio empañado** | Al entrar, la pantalla arranca empañada. Una estrella se dibuja sola como pista, se puede dibujar con el mouse o el dedo, y a los ~10 s se despeja sola. "Skip", la rueda del mouse o cualquier tecla lo despejan al instante. Una vez por visita (`sessionStorage`). | Un elemento con `backdrop-filter` (desenfoque real) cuya **máscara** es un canvas chico. |
+
+- **Se prende y se apaga solo por fecha**: del 1-dic-2026 al 2-ene-2027 (`HOLIDAY` en el `.js`). Para sacarlo antes, borrar el bloque.
+- **`prefers-reduced-motion`**: sin vaho ni nieve, y las luces quedan fijas.
+- **Preview**: `?holiday=off` lo apaga · `?holiday=on` lo fuerza fuera de fecha · `?fog=1` / `?fog=0` fuerza o saltea el vaho.
+  En `localhost` el vaho sale en cada carga, para poder probarlo.
+- **Layout**: lo único que mueve es el contenido del hero en mobile (30 px hacia abajo) para que el titular no quede detrás de las bombitas.
+
+**Regenerar las luces** (cambiar colores, forma, cantidad): `tools/holiday/` — ver `tools/README.md`.
+
+**La trampa de Safari (por qué la máscara va como va).** Safari no acepta un `<mask>` de SVG como máscara de un
+elemento HTML, y no dibuja el elemento mientras la imagen de la máscara está cargando: si se cambia la url en cada
+cuadro, el vaho desaparece entero mientras se dibuja. Por eso cada cuadro de la máscara se **precarga** (`decode()`)
+y recién ahí se cambia. Probado en Chromium y en WebKit (el motor de Safari) con video cuadro por cuadro: no parpadea.
+
+**HANDOFF (WP) — pendiente de validar en el sitio real:**
+1. Subir `assets/holiday/` junto con el resto de `/assets` a `ASSET_BASE`.
+2. Pegar `dist/blocks/psl-home-00c-holiday.html` en la Home (en cualquier parte; conviene arriba de todo).
+3. **Validar que el vaho quede por encima de la nav del template** (va con `position: fixed` y `z-index` máximo, colgado
+   de `<body>`): en la prueba local con una nav simulada funciona, falta verlo contra el header real de USL.
+4. En WordPress el JS corre después de que la página ya pintó: puede verse el sitio nítido un instante antes del vaho.
+   Si molesta, la salida es un script chico **bloqueante** (data URI, no módulo) arriba del bloque que ponga el vaho antes
+   del primer cuadro.
+5. Falta la prueba en un **iPhone real** (Safari de iOS): está verificado en el motor, no en el dispositivo.

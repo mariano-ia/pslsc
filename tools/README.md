@@ -65,3 +65,24 @@ Upload de imágenes, creación de tareas (`jobs/createTask`), polling y descarga
 export KIE_API_KEY=…
 python3 tools/kie.py upload frame.png      # imprime la URL pública temporal
 ```
+
+## `holiday/` — la guirnalda navideña (Blender)
+
+Las luces del bloque `home/00c-holiday` son un render: Blender se usa como estudio de fotos, no hay 3D en el sitio.
+Requisitos: **Blender 5.2** en `/Applications` y Python 3 con `numpy`, `scipy` y `pillow`. Desde la raíz del repo:
+
+```bash
+# 1. escena + renders (sin ventana, ~3 min en un M4): el tramo apagado y cada bombita encendida, sola → tools/holiday/build/
+/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/holiday/lights_scene.py -- --out tools/holiday/build --samples 320
+# 2. resplandor, recortes y WebP → assets/holiday/  (y actualiza la constante LIGHTS de native/home/00c-holiday.js)
+python3 tools/holiday/lights_post.py
+```
+
+- **`lights_scene.py`** modela un tramo que se repite sin costura (60 cm = 840 px: dos ondas, diez bombitas): cable
+  trenzado, zócalos, vidrio de color con sus postes y filamento. Saca una toma apagada con alfa y **una toma por
+  bombita encendida**, sola y sobre negro, en alto rango. Colores, potencia e inclinación están arriba del archivo
+  (`COLORS`, `SHELL_POWER`, `SPILL_WATTS`, `--seed`). Para probar rápido: `--samples 48 --bulbs 0,3`.
+- **`lights_post.py`** le suma el resplandor (suma de desenfoques sobre el alto rango), pasa a sRGB y guarda cada
+  bombita "despremultiplicada" (alfa = cuánta luz, color = el tono): así se compone con alfa normal, sin
+  `mix-blend-mode`, y titilar es mover la opacidad. Deja `build/preview.png` (todo prendido) para mirar antes de exportar.
+- `tools/holiday/build/` son intermedios pesados: no van al repo.

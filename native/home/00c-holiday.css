@@ -1,0 +1,209 @@
+/* Bloque 00c · Holiday (Navidad 2026): guirnalda + nieve + vidrio empañado.
+   Todo lo arma 00c-holiday.js. Las capas fijas (nieve, vaho) cuelgan de un .pslsc propio en <body>. */
+
+.hol-anchor { display: none; }
+
+/* ══════════ 1 · Guirnalda ══════════
+   Render de Blender en capas: el tramo apagado se repite en horizontal y cada bombita encendida es una imagen
+   aparte encima (vidrio + resplandor + la luz que derrama). Titilar = mover la opacidad de esa imagen. */
+.hol-lights {
+  --hol-s: 1;                          /* escala de toda la guirnalda */
+  position: absolute;
+  z-index: 0;                          /* detrás del contenido del hero, delante de su fondo */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(280px * var(--hol-s));
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (max-width: 1000px) { .hol-lights { --hol-s: .82; } }
+@media (max-width: 720px) {
+  .hol-lights { --hol-s: .62; }
+  /* En mobile el hero arranca pegado a la nav: el contenido baja un poco para no quedar detrás de las bombitas. */
+  .hol-lit > .psl-container { margin-top: 30px; }
+}
+
+.hol-lights__plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(150px * var(--hol-s));
+  background-image: url('/assets/holiday/lights-plate.webp');
+  background-repeat: repeat-x;
+  background-size: calc(840px * var(--hol-s)) calc(150px * var(--hol-s));
+  background-position: var(--hol-x, 0px) 0;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.hol-lights.is-on .hol-lights__plate { opacity: 1; }
+
+.hol-bulb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(320px * var(--hol-s));
+  height: calc(280px * var(--hol-s));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateX(var(--x, 0px));
+  opacity: 0;
+  will-change: opacity;
+}
+.hol-bulb--0 { background-image: url('/assets/holiday/bulb-00.webp'); }
+.hol-bulb--1 { background-image: url('/assets/holiday/bulb-01.webp'); }
+.hol-bulb--2 { background-image: url('/assets/holiday/bulb-02.webp'); }
+.hol-bulb--3 { background-image: url('/assets/holiday/bulb-03.webp'); }
+.hol-bulb--4 { background-image: url('/assets/holiday/bulb-04.webp'); }
+.hol-bulb--5 { background-image: url('/assets/holiday/bulb-05.webp'); }
+.hol-bulb--6 { background-image: url('/assets/holiday/bulb-06.webp'); }
+.hol-bulb--7 { background-image: url('/assets/holiday/bulb-07.webp'); }
+.hol-bulb--8 { background-image: url('/assets/holiday/bulb-08.webp'); }
+.hol-bulb--9 { background-image: url('/assets/holiday/bulb-09.webp'); }
+
+/* Encendido en cascada (como al enchufarla) y después cada una con su ritmo. */
+.hol-lights.is-on .hol-bulb {
+  opacity: 1;
+  animation: hol-on .5s ease-out var(--on, 0s) backwards,
+             var(--anim, hol-steady) var(--dur, 9s) ease-in-out var(--delay, 2s) infinite;
+}
+@keyframes hol-on { from { opacity: 0; } 55% { opacity: .75; } 70% { opacity: .45; } to { opacity: 1; } }
+/* Incandescentes: no cortan en seco, el filamento tarda en enfriarse y en volver. */
+@keyframes hol-steady  { 0%, 100% { opacity: 1; } 50% { opacity: .92; } }
+@keyframes hol-twinkle { 0%, 40%, 53%, 100% { opacity: 1; } 44%, 47% { opacity: .08; } }
+@keyframes hol-blink   { 0%, 18%, 27%, 60%, 68%, 100% { opacity: 1; } 21.5%, 23.5% { opacity: .1; } 63.5%, 64.5% { opacity: .28; } }
+@keyframes hol-breathe { 0%, 100% { opacity: 1; } 45%, 55% { opacity: .42; } }
+
+/* ══════════ capas fijas ══════════ */
+.hol { position: static; }
+
+/* ══════════ 2 · Nieve ══════════ */
+.hol-snow {
+  position: fixed;
+  z-index: 45;                         /* sobre el contenido, debajo de la nav (50) y de los modales (200) */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.hol-snow.is-on { opacity: 1; }
+
+/* ══════════ 3 · Vidrio empañado ══════════ */
+.hol-fog {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;                  /* el dedo dibuja, no scrollea */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+  /* Red de seguridad sin JS: pase lo que pase, a los 26 s deja de tapar el sitio. */
+  animation: hol-fog-failsafe 1ms linear 26s forwards;
+}
+@keyframes hol-fog-failsafe { to { visibility: hidden; pointer-events: none; } }
+.hol-fog.is-out { pointer-events: none; }
+
+/* El vidrio: desenfoca lo de atrás y le suma el velo de la condensación.
+   La máscara (lo dibujado) la pone el JS como imagen; acá solo se dice que ocupa todo el vidrio. */
+.hol-fog__glass {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(206, 220, 226, .30);
+  background-size: 110px 110px, auto, auto, auto;
+  background-image:
+    var(--hol-grain, none),
+    radial-gradient(60% 50% at 18% 22%, rgba(232, 240, 244, .16), transparent 70%),
+    radial-gradient(55% 60% at 84% 70%, rgba(232, 240, 244, .14), transparent 72%),
+    radial-gradient(120% 120% at 50% 45%, transparent 35%, rgba(226, 236, 240, .16) 100%);
+  -webkit-backdrop-filter: blur(11px) saturate(.72) brightness(1.1);
+  backdrop-filter: blur(11px) saturate(.72) brightness(1.1);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: opacity;
+}
+.hol-fog.no-blur .hol-fog__glass { background-color: rgba(190, 204, 210, .74); }
+
+/* La yema del dedo que dibuja la pista */
+.hol-fog__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .10);
+  box-shadow: 0 0 18px rgba(255, 255, 255, .22);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.hol-fog__tip.is-on { opacity: 1; }
+
+/* La pista: "se puede dibujar" + saltear */
+.hol-fog__hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 9vh, 84px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(12, 12, 10, .62);
+  color: #F4F1EA;
+  font: 800 11px/1 var(--font-label, 'Druk Text Wide', 'Arial Narrow', sans-serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  transition: opacity .5s ease, transform .5s ease;
+  cursor: default;
+}
+.hol-fog__hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+.hol-fog.is-out .hol-fog__hint { opacity: 0; transition-duration: .3s; }
+.hol-fog__hint svg { width: 18px; height: 18px; flex: none; color: var(--color-aqua, #AAF6E6); }
+.hol-fog__skip {
+  position: relative;
+  margin: 0;
+  padding: 9px 14px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(244, 241, 234, .14);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+.hol-fog__skip:hover { background: rgba(244, 241, 234, .24); }
+/* La barrita del botón se vacía mientras dura el vaho */
+.hol-fog__skip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--color-aqua, #AAF6E6);
+  transform-origin: left center;
+  transform: scaleX(var(--left, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-fog, .hol-snow { display: none; }
+  .hol-lights.is-on .hol-bulb { animation: none; }
+}
