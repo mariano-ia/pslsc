@@ -5,7 +5,7 @@ colgada de una subcarpeta de otro sitio (ej. https://www.yacare.io/holidays/).
   python3 tools/holiday/export_preview.py <carpeta destino> [--base /holidays]
 
 Qué hace:
-  - pages/home.html pasa a ser index.html de la carpeta (sus "../" se vuelven "./").
+  - pages/home.html pasa a ser index.html de la carpeta (sus "../" se vuelven "<base>/").
   - Copia el código que la Home carga (tokens/, native/_patterns/, native/home/, custom/) y SOLO los assets que
     usa la Home por defecto (los de otros heros y otras páginas no viajan).
   - Reescribe las rutas absolutas: /assets/… → <base>/assets/… ; los links del sitio (/joinus/, /news/…) van al
@@ -88,7 +88,8 @@ for d in CODE_DIRS:
 # la página
 page = open(os.path.join(REPO, "pages/home.html"), encoding="utf-8").read()
 scan("pages/home.html", page)
-page = re.sub(r"""(["'`(])\.\./""", r"\1./", page)
+# Rutas absolutas con la base, no "./": así la página también anda si se entra sin la barra final (…/holidays).
+page = re.sub(r"""(["'`(])\.\./""", lambda m: m.group(1) + BASE + "/", page)
 page = rewrite(page)
 page, n1 = re.subn(r"<html([^>]*)>", r"<html\1 data-holiday-preview>", page, count=1)
 page, n2 = re.subn(r"(<meta charset=[^>]*>)", r'\1\n  <meta name="robots" content="noindex, nofollow" />', page, count=1)
