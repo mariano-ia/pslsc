@@ -61,14 +61,15 @@ function mountLights() {
           if (left > w || left + LIGHTS.sprite * s < 0) return;
           const b = document.createElement('i');
           b.className = `hol-bulb hol-bulb--${k}`;
-          // La mayoría queda fija; el resto titila, parpadea o respira, cada una a su ritmo.
-          const anim = r1 < 0.26 ? 'hol-twinkle' : r1 < 0.38 ? 'hol-blink' : r1 < 0.52 ? 'hol-breathe' : 'hol-steady';
-          const dur = anim === 'hol-steady' ? 3 + r2 * 4 : 6.5 + r2 * 9;
+          // Cuatro de cada cinco se prenden y se apagan (titilan, parpadean o respiran), cada una a su ritmo;
+          // el resto queda fija. Ciclos de 5 a 11 s, con medio a un segundo apagadas: en todo momento hay dos o tres sin luz.
+          const anim = r1 < 0.40 ? 'hol-twinkle' : r1 < 0.62 ? 'hol-blink' : r1 < 0.80 ? 'hol-breathe' : 'hol-steady';
+          const dur = anim === 'hol-steady' ? 3 + r2 * 4 : anim === 'hol-breathe' ? 6.5 + r2 * 4.5 : 5 + r2 * 5.5;
           b.style.setProperty('--x', `${left.toFixed(1)}px`);
           b.style.setProperty('--anim', anim);
           b.style.setProperty('--dur', `${dur.toFixed(2)}s`);
           b.style.setProperty('--on', `${(0.2 + order * 0.05).toFixed(2)}s`);
-          b.style.setProperty('--delay', `${(2.4 + r3 * dur).toFixed(2)}s`);
+          b.style.setProperty('--delay', `${(1.8 + r3 * dur).toFixed(2)}s`);
           order += 1;
           frag.appendChild(b);
         });
