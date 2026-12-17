@@ -86,3 +86,16 @@ python3 tools/holiday/lights_post.py
   bombita "despremultiplicada" (alfa = cuánta luz, color = el tono): así se compone con alfa normal, sin
   `mix-blend-mode`, y titilar es mover la opacidad. Deja `build/preview.png` (todo prendido) para mirar antes de exportar.
 - `tools/holiday/build/` son intermedios pesados: no van al repo.
+
+### Vista previa fuera de WordPress (`export_preview.py`)
+
+Para mostrar la Home con el bloque Holiday sin publicarla: arma una **copia estática** colgada de una subcarpeta de
+otro sitio (hoy `https://www.yacare.io/holidays/`, en `public/holidays/` del repo de Yacaré).
+
+```bash
+python3 tools/holiday/export_preview.py <carpeta destino> --base /holidays
+```
+
+Lleva solo lo que la Home carga por defecto (216 archivos, 7 MB), reescribe `/assets/…` a `<base>/assets/…`, manda los
+links del sitio al sitio real, y marca la copia como vista previa: **no se indexa** y el vaho sale en cada carga. Es una
+copia: si cambia el bloque, hay que volver a exportar y a subir.

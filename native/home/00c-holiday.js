@@ -598,11 +598,13 @@ function initHoliday() {
   if (reduce) return;
   mountSnow(layer);
 
-  // Vaho: una vez por visita. En localhost sale siempre, para poder probarlo. ?fog=1 / ?fog=0 lo fuerzan.
+  // Vaho: una vez por visita. En localhost y en una copia de vista previa (<html data-holiday-preview>, la arma
+  // tools/holiday/export_preview.py) sale siempre, para poder probarlo y mostrarlo. ?fog=1 / ?fog=0 lo fuerzan.
   const KEY = 'psl-holiday-fog';
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === '1'; } catch (err) { /* sin storage */ }
-  const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+    || document.documentElement.hasAttribute('data-holiday-preview');
   const fog = params.has('fog') ? params.get('fog') !== '0' : (!seen || local);
   if (fog) {
     try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* sin storage */ }
