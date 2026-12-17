@@ -12,8 +12,8 @@
 const HOLIDAY = {
   from: new Date(2026, 11, 1),     // se prende el 1 de diciembre
   until: new Date(2027, 0, 2),     // y se apaga solo el 2 de enero
-  fogHold: 7800,                   // ms con el vidrio empañado antes de empezar a despejarse
-  fogClear: 2700,                  // ms que tarda en despejarse (≈ 10 s en total)
+  fogHold: 8700,                   // ms con el vidrio empañado antes de empezar a despejarse (el saludo tarda ~5 s)
+  fogClear: 2700,                  // ms que tarda en despejarse (a la vista, alrededor de 1,5 s: ≈ 10 s en total)
   fogMax: 17000,                   // si están dibujando se espera, pero no más que esto
 };
 
@@ -362,12 +362,13 @@ function mountFog(layer, params) {
     }
   };
 
-  /* ── la pista: "Happy Holiday Season" escrito a mano, trazo por trazo ──
+  /* ── la pista: "Happy Holidays" escrito a mano, trazo por trazo ──
      Letras de un solo trazo, en el orden en que se escriben. Unidades: altura de mayúscula = 1; x a la derecha,
      y hacia abajo; línea de base en 0, altura de x en -0.62, descendentes hasta +0.34.
      { letra: [ancho de avance, [trazo, …]] } con cada trazo como [x0, y0, x1, y1, …] (puntos de paso). */
-  const GLYPHS = {"H":[0.76,[[0.02,-1.0,0.0,-0.5,0.03,0.0],[0.5,-1.0,0.5,-0.5,0.52,0.0],[0.01,-0.5,0.26,-0.53,0.51,-0.5]]],"a":[0.66,[[0.44,-0.47,0.35,-0.59,0.23,-0.63,0.1,-0.56,0.03,-0.34,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.36],[0.45,-0.62,0.45,-0.28,0.48,-0.06,0.57,0.0]]],"p":[0.62,[[0.05,-0.62,0.05,-0.1,0.06,0.34],[0.06,-0.42,0.16,-0.58,0.3,-0.63,0.43,-0.52,0.47,-0.3,0.4,-0.08,0.26,0.0,0.12,-0.04,0.06,-0.14]]],"y":[0.58,[[0.02,-0.62,0.12,-0.3,0.24,-0.04],[0.48,-0.62,0.34,-0.25,0.2,0.08,0.08,0.29,-0.03,0.34]]],"o":[0.62,[[0.28,-0.62,0.12,-0.56,0.03,-0.34,0.08,-0.1,0.24,0.0,0.4,-0.08,0.48,-0.3,0.42,-0.54,0.26,-0.63]]],"l":[0.28,[[0.05,-1.02,0.05,-0.5,0.06,-0.12,0.13,0.0]]],"i":[0.25,[[0.05,-0.6,0.05,-0.3,0.06,0.0],[0.05,-0.87]]],"d":[0.66,[[0.44,-0.48,0.34,-0.6,0.22,-0.63,0.09,-0.55,0.03,-0.33,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.32],[0.46,-1.02,0.46,-0.5,0.47,-0.1,0.51,0.0]]],"S":[0.68,[[0.47,-0.84,0.36,-0.97,0.2,-1.0,0.07,-0.9,0.05,-0.72,0.16,-0.57,0.33,-0.47,0.46,-0.33,0.46,-0.14,0.33,-0.02,0.16,0.0,0.03,-0.12]]],"e":[0.62,[[0.05,-0.31,0.25,-0.33,0.45,-0.36,0.43,-0.53,0.28,-0.63,0.12,-0.56,0.03,-0.33,0.09,-0.1,0.25,0.0,0.45,-0.1]]],"s":[0.54,[[0.4,-0.52,0.28,-0.62,0.14,-0.6,0.06,-0.46,0.16,-0.34,0.32,-0.26,0.39,-0.13,0.3,-0.02,0.16,0.0,0.04,-0.09]]],"n":[0.63,[[0.05,-0.62,0.05,-0.3,0.06,0.0],[0.06,-0.4,0.16,-0.57,0.3,-0.63,0.41,-0.52,0.44,-0.3,0.45,0.0]]]," ":[0.5,[]]};
-  const GREETING = { wide: ['Happy Holiday Season'], narrow: ['Happy', 'Holiday', 'Season'] };
+  const GLYPHS = {"H":[0.76,[[0.02,-1.0,0.0,-0.5,0.03,0.0],[0.5,-1.0,0.5,-0.5,0.52,0.0],[0.01,-0.5,0.26,-0.53,0.51,-0.5]]],"a":[0.66,[[0.44,-0.47,0.35,-0.59,0.23,-0.63,0.1,-0.56,0.03,-0.34,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.36],[0.45,-0.62,0.45,-0.28,0.48,-0.06,0.57,0.0]]],"d":[0.66,[[0.44,-0.48,0.34,-0.6,0.22,-0.63,0.09,-0.55,0.03,-0.33,0.08,-0.1,0.22,-0.01,0.36,-0.1,0.44,-0.32],[0.46,-1.02,0.46,-0.5,0.47,-0.1,0.51,0.0]]],"i":[0.25,[[0.05,-0.6,0.05,-0.3,0.06,0.0],[0.05,-0.87]]],"l":[0.28,[[0.05,-1.02,0.05,-0.5,0.06,-0.12,0.13,0.0]]],"o":[0.62,[[0.28,-0.62,0.12,-0.56,0.03,-0.34,0.08,-0.1,0.24,0.0,0.4,-0.08,0.48,-0.3,0.42,-0.54,0.26,-0.63]]],"p":[0.62,[[0.05,-0.62,0.05,-0.1,0.06,0.34],[0.06,-0.42,0.16,-0.58,0.3,-0.63,0.43,-0.52,0.47,-0.3,0.4,-0.08,0.26,0.0,0.12,-0.04,0.06,-0.14]]],"s":[0.54,[[0.4,-0.52,0.28,-0.62,0.14,-0.6,0.06,-0.46,0.16,-0.34,0.32,-0.26,0.39,-0.13,0.3,-0.02,0.16,0.0,0.04,-0.09]]],"y":[0.58,[[0.02,-0.62,0.12,-0.3,0.24,-0.04],[0.48,-0.62,0.34,-0.25,0.2,0.08,0.08,0.29,-0.03,0.34]]]};
+  const GREETING = { wide: ['Happy Holidays'], narrow: ['Happy', 'Holidays'] };   // solo con letras que estén en GLYPHS
+  const LETTER_MS = 385;                           // ritmo de escritura: entre dos y tres letras por segundo
   const smooth = (flat) => {                       // Catmull-Rom por los puntos de paso → trazo denso
     const pts = [];
     for (let i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
@@ -392,11 +393,11 @@ function mountFog(layer, params) {
     const lead = em * 1.44;
     const hero = document.getElementById('hero');
     const top = hero ? Math.max(0, hero.getBoundingClientRect().top) : vh * 0.08;      // justo debajo de la nav
-    // Escritorio: una línea en la franja oscura de arriba del hero, sobre las luces. Mobile: tres líneas al centro.
+    // Escritorio: una línea en la franja oscura de arriba del hero, sobre las luces. Mobile: dos líneas al centro.
     let y = narrow ? Math.max(top + em * 1.2, vh * 0.47 - (lead * (lines.length - 1) + em * 0.34) / 2) : top + em * 1.46;
     const rand = holPrng(7);                        // la misma letra en cada carga: está elegida, no librada al azar
     const items = [];
-    let total = 0;
+    let total = 0, pen = null;                      // pen: dónde quedó el dedo al terminar el trazo anterior
     for (const text of lines) {
       let x = (vw - widthOf(text) * em) / 2;
       for (const ch of text) {
@@ -409,10 +410,16 @@ function mountFog(layer, params) {
               const rx = sx * Math.cos(rot) - sy * Math.sin(rot), ry = sx * Math.sin(rot) + sy * Math.cos(rot);
               return [Math.round((x + (rx - ry * 0.09) * em) * 10) / 10, Math.round((y + (ry + dy) * em) * 10) / 10];   // 0.09: algo inclinada
             });
+            if (pen) {                              // levantar el dedo y llevarlo al próximo trazo también lleva tiempo
+              const hop = { gap: true, from: pen, to: pts[0], len: em * 0.14 + Math.hypot(pts[0][0] - pen[0], pts[0][1] - pen[1]) * 0.5 };
+              items.push(hop);
+              total += hop.len;
+            }
             let len = em * 0.16;                    // un punto (el de la i) también lleva su tiempo
             for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
             items.push({ pts, len, s: null });
             total += len;
+            pen = pts[pts.length - 1];
           }
         }
         x += ((glyph ? glyph[0] : 0.5) + gap) * em;
@@ -420,7 +427,8 @@ function mountFog(layer, params) {
       y += lead;
     }
     // tinta: más cargada en mobile, donde el saludo cae sobre el titular y la foto
-    return { items, total, width: Math.max(9, em * 0.155), tint: narrow ? 0.74 : 0.4, start: performance.now(), dur: 3400, drips: 0 };
+    const dur = lines.join('').replace(/ /g, '').length * LETTER_MS;       // "Happy Holidays": 13 letras, 5 s
+    return { items, total, width: Math.max(9, em * 0.155), tint: narrow ? 0.74 : 0.4, start: performance.now(), dur, drips: 0 };
   };
 
   /* ── estado y reloj ── */
@@ -469,6 +477,12 @@ function mountFog(layer, params) {
       let head = null;
       for (const it of demo.items) {
         if (left <= 0) break;
+        if (it.gap) {                                // el dedo en el aire, yendo al próximo trazo
+          const k = Math.min(1, left / it.len);
+          head = [it.from[0] + (it.to[0] - it.from[0]) * k, it.from[1] + (it.to[1] - it.from[1]) * k];
+          left -= it.len;
+          continue;
+        }
         const upto = Math.max(1, Math.round(Math.min(1, left / it.len) * it.pts.length));
         if (!it.s) { it.s = newStroke(demo.width); it.s.soft = 0.5; it.s.ink = true; }
         if (it.s.pts.length !== upto) {
