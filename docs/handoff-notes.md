@@ -411,9 +411,12 @@ Detalle y pendientes: `school/README.md` en la rama `school`.
 
 ---
 
-## Holiday — Navidad 2026 (`native/home/00c-holiday.*`) · EN PREVIEW, sin publicar (2026-12-17)
+## Holiday — Navidad 2026 (`native/home/00c-holiday.*`) · LISTO PARA IMPLEMENTAR en WordPress (2026-12-18)
 
 Tres capas de temporada sobre la **Home**, en un solo bloque que no ocupa lugar en la página:
+
+**Cómo tiene que quedar:** https://www.yacare.io/holidays — copia estática de la Home con el bloque puesto.
+Ahí el vaho sale en cada carga, para poder repetirlo; en el sitio real sale una vez por visita.
 
 | Capa | Qué hace | Cómo está hecha |
 |---|---|---|
